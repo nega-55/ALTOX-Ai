@@ -1,0 +1,4993 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#090d16" />
+  <title>ALTOX AI — منصة الذكاء الاصطناعي المتكاملة | Produced by ALTOX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-surface: #0f1626;
+      --bg-surface-2: #141e33;
+      --bg-surface-3: #1b2844;
+      --bg-code: #070b13;
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --purple: #aa00ff;
+      --pink: #ff2e93;
+      --gold: #ffbe0b;
+      --success: #00e676;
+      --danger: #ff3d71;
+      --text-main: #f1f5ff;
+      --text-soft: #9fb0d4;
+      --text-muted: #66789c;
+      --border-subtle: rgba(0, 229, 255, 0.14);
+      --border-strong: rgba(41, 121, 255, 0.34);
+      --liquid-grad: linear-gradient(135deg, #00e5ff 0%, #2979ff 50%, #aa00ff 100%);
+      --liquid-grad-hover: linear-gradient(135deg, #33ecff 0%, #4d91ff 50%, #be33ff 100%);
+      --liquid-grad-h: linear-gradient(90deg, #aa00ff 0%, #2979ff 50%, #00e5ff 100%);
+      --vip-grad: linear-gradient(135deg, #ffbe0b 0%, #ff2e93 50%, #aa00ff 100%);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 22px rgba(0, 229, 255, 0.25), 0 0 40px rgba(170, 0, 255, 0.14);
+      --sidebar-width: 304px;
+      --header-height: 64px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-ar: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Subtle non-blocking ambient glow layer */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 86% 10%, rgba(0, 229, 255, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 14% 88%, rgba(170, 0, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(41, 121, 255, 0.06) 0%, transparent 55%);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(41, 121, 255, 0.35);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 229, 255, 0.55);
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Right Sidebar (RTL) */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s ease, min-width 0.22s ease, transform 0.24s ease, opacity 0.2s ease;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      min-width: 0;
+      border-left-color: transparent;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      pointer-events: none;
+    }
+
+    .sidebar-top {
+      padding: 14px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .sidebar-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-soft);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .sidebar-close-btn:hover {
+      background: var(--bg-surface-3);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .btn-new-chat {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--liquid-grad);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(41, 121, 255, 0.34);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-new-chat:hover {
+      filter: brightness(1.08);
+    }
+    .btn-new-chat:active {
+      transform: scale(0.97);
+    }
+
+    /* Celebratory Login Section in Sidebar */
+    .sidebar-login-box {
+      padding: 10px 14px 4px;
+    }
+
+    .btn-login-gift {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(170, 0, 255, 0.22) 0%, rgba(41, 121, 255, 0.2) 55%, rgba(0, 229, 255, 0.18) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-login-gift:hover {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(170, 0, 255, 0.3) 0%, rgba(41, 121, 255, 0.28) 55%, rgba(0, 229, 255, 0.26) 100%);
+    }
+    .btn-login-gift:active {
+      transform: scale(0.98);
+    }
+
+    .login-gift-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .login-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--liquid-grad);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(170, 0, 255, 0.45);
+    }
+
+    .login-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .login-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-sub {
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .login-badge-plus {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--liquid-grad);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Search bar for past chats */
+    .sidebar-search-wrap {
+      padding: 10px 14px 6px;
+      position: relative;
+    }
+
+    .sidebar-search-input {
+      width: 100%;
+      padding: 9px 36px 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .sidebar-search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .sidebar-search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .sidebar-search-icon {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    /* Export buttons bar */
+    .sidebar-export-row {
+      display: flex;
+      gap: 8px;
+      padding: 6px 14px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .btn-export {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-export:hover {
+      background: var(--bg-surface-3);
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.4);
+    }
+    .btn-export:active {
+      transform: scale(0.97);
+    }
+
+    /* Chat History List */
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-list-empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .chat-item:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--border-subtle);
+    }
+    .chat-item.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.13) 0%, rgba(41, 121, 255, 0.16) 55%, rgba(170, 0, 255, 0.14) 100%);
+      border-color: rgba(0, 229, 255, 0.36);
+    }
+
+    .chat-item-select {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      gap: 2px;
+    }
+
+    .chat-item-title {
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-item-mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .btn-delete-chat {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-delete-chat:hover {
+      background: rgba(255, 61, 113, 0.16);
+      color: var(--danger);
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0c1220;
+    }
+
+    .produced-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      background: var(--liquid-grad-h);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sidebar-version {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    /* Main Column */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .top-header {
+      height: var(--header-height);
+      min-height: var(--header-height);
+      padding: 0 14px;
+      background: #0b101d;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 15;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover {
+      background: var(--bg-surface-3);
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+    .icon-btn.active-sound {
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+    .icon-btn.muted-sound {
+      color: var(--text-muted);
+      border-color: rgba(255, 61, 113, 0.35);
+    }
+
+    /* Glowing ALTOX AI Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--liquid-grad);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.48), 0 0 32px rgba(170, 0, 255, 0.25);
+    }
+
+    .logo-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      direction: ltr;
+      text-align: right;
+      background: linear-gradient(90deg, #00e5ff 0%, #5ca4ff 50%, #d46bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+
+    .logo-produced {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      direction: ltr;
+      text-align: right;
+      color: var(--cyan);
+      opacity: 0.92;
+    }
+
+    /* Header Left Actions */
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .credit-badge {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #10203a 0%, #19173b 100%);
+      border: 1px solid rgba(0, 229, 255, 0.48);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 13.5px;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .credit-badge:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+    .credit-badge:active {
+      transform: scale(0.95);
+    }
+    .credit-badge.vip-mode {
+      background: var(--vip-grad);
+      border-color: #ffbe0b;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(255, 190, 11, 0.42);
+    }
+    .credit-badge.pulse-bump {
+      animation: creditBump 0.4s ease;
+    }
+
+    @keyframes creditBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .credit-bolt {
+      color: var(--cyan);
+      display: inline-flex;
+    }
+    .credit-badge.vip-mode .credit-bolt {
+      color: #fff6d1;
+    }
+
+    .credit-plus-mini {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--liquid-grad);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .credit-badge.vip-mode .credit-plus-mini {
+      background: rgba(9, 13, 22, 0.35);
+    }
+
+    /* Chat Viewport */
+    .chat-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px 20px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Welcome Hero Screen */
+    .welcome-hero {
+      margin: 24px auto 10px;
+      max-width: 720px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 12px;
+    }
+
+    .welcome-emblem {
+      width: 74px;
+      height: 74px;
+      border-radius: 24px;
+      background: var(--liquid-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 34px rgba(0, 229, 255, 0.4), 0 0 56px rgba(170, 0, 255, 0.25);
+    }
+
+    .welcome-produced-pill {
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      direction: ltr;
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.14);
+    }
+
+    .welcome-title {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .welcome-title span {
+      background: var(--liquid-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .welcome-subtitle {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-soft);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .quick-prompts-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .quick-prompt-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .quick-prompt-card:hover {
+      background: var(--bg-surface-2);
+      border-color: rgba(0, 229, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .quick-prompt-card:active {
+      transform: scale(0.98);
+    }
+
+    .qp-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qp-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Message Bubbles */
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: msgIn 0.2s ease;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .msg-row.assistant .msg-avatar {
+      background: var(--liquid-grad);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
+    }
+
+    .msg-row.user .msg-avatar {
+      background: var(--bg-surface-3);
+      border: 1px solid rgba(170, 0, 255, 0.45);
+      color: var(--cyan);
+    }
+
+    .msg-bubble {
+      max-width: calc(100% - 52px);
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      word-break: break-word;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, #16294a 0%, #1e1b4b 100%);
+      border: 1px solid rgba(41, 121, 255, 0.42);
+      color: #ffffff;
+      border-top-left-radius: 4px;
+    }
+
+    .msg-row.assistant .msg-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-top-right-radius: 4px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .msg-row.assistant .msg-bubble.error-bubble {
+      border-color: rgba(255, 61, 113, 0.5);
+      background: #1a101d;
+    }
+
+    .msg-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-role-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .msg-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-msg-action {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-msg-action:hover {
+      background: var(--bg-surface-3);
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+    .btn-msg-action.speaking {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .msg-text-content p {
+      margin: 0 0 10px;
+    }
+    .msg-text-content p:last-child {
+      margin-bottom: 0;
+    }
+    .msg-text-content h1, .msg-text-content h2, .msg-text-content h3 {
+      margin: 14px 0 8px;
+      color: var(--cyan);
+      line-height: 1.4;
+    }
+    .msg-text-content h1 { font-size: 19px; }
+    .msg-text-content h2 { font-size: 17px; }
+    .msg-text-content h3 { font-size: 15.5px; }
+    .msg-text-content ul, .msg-text-content ol {
+      margin: 6px 0 12px;
+      padding-right: 22px;
+    }
+    .msg-text-content li {
+      margin-bottom: 5px;
+    }
+    .msg-text-content blockquote {
+      margin: 10px 0;
+      padding: 8px 14px;
+      border-right: 3px solid var(--cyan);
+      background: var(--bg-surface-2);
+      border-radius: 8px;
+      color: var(--text-soft);
+    }
+    .msg-text-content a {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+    .msg-text-content code.inline-code {
+      font-family: var(--font-code);
+      direction: ltr;
+      unicode-bidi: embed;
+      background: var(--bg-code);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      color: #7eeeff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .msg-text-content .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .msg-text-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .msg-text-content th, .msg-text-content td {
+      border: 1px solid var(--border-subtle);
+      padding: 7px 10px;
+      text-align: right;
+    }
+    .msg-text-content th {
+      background: var(--bg-surface-2);
+      color: var(--cyan);
+    }
+
+    /* Uploaded User Image & Generated AI Image */
+    .user-uploaded-img {
+      display: block;
+      max-width: 280px;
+      max-height: 240px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      object-fit: cover;
+    }
+
+    .generated-image-card {
+      margin-top: 8px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      background: var(--bg-code);
+    }
+
+    .generated-image-stage {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0b1120 0%, #11182d 100%);
+    }
+
+    .generated-image-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      background: #060911;
+    }
+
+    .img-loading-box {
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .spinner-ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 229, 255, 0.2);
+      border-top-color: var(--cyan);
+      border-left-color: var(--purple);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .generated-image-footer {
+      padding: 10px 12px;
+      background: var(--bg-surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .img-prompt-en {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      direction: ltr;
+      text-align: left;
+      flex: 1;
+      min-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .img-action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-download-img {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--liquid-grad);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(41, 121, 255, 0.35);
+    }
+    .btn-download-img:active {
+      transform: scale(0.96);
+    }
+
+    .btn-secondary-sm {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Developer Code Blocks & Built-in Syntax Highlighter */
+    .code-block-wrapper {
+      margin: 12px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(41, 121, 255, 0.34);
+      background: var(--bg-code);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #0d1424;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.14);
+    }
+
+    .code-lang-badge {
+      font-family: var(--font-code);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--liquid-grad);
+    }
+
+    .code-header-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-code-tool {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .btn-code-tool:hover {
+      background: var(--bg-surface-3);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .btn-code-tool.live-preview-btn {
+      background: var(--liquid-grad);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-code-tool.live-preview-btn:hover {
+      filter: brightness(1.1);
+      color: #fff;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--font-code);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e2e8f8;
+      tab-size: 2;
+    }
+
+    .code-pre code {
+      font-family: inherit;
+    }
+
+    /* Syntax Highlight Tokens */
+    .tok-kw { color: #c77dff; font-weight: 700; }
+    .tok-str { color: #00f5a0; }
+    .tok-num { color: #ffbe0b; }
+    .tok-com { color: #677ba3; font-style: italic; }
+    .tok-fn { color: #00e5ff; }
+    .tok-tag { color: #ff5c93; font-weight: 700; }
+    .tok-attr { color: #60a5fa; }
+    .tok-prop { color: #38bdf8; }
+    .tok-op { color: #9fb0d4; }
+    .tok-punc { color: #8ea2cc; }
+
+    /* Typing Indicator */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 2px;
+    }
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: dotBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) {
+      background: var(--blue);
+      animation-delay: 0.18s;
+    }
+    .typing-dots span:nth-child(3) {
+      background: var(--purple);
+      animation-delay: 0.36s;
+    }
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Bottom Composer & Multi-Mode Switcher */
+    .composer-dock {
+      padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #0b101d;
+      border-top: 1px solid var(--border-subtle);
+      z-index: 15;
+    }
+
+    .composer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Mode Pills Bar */
+    .mode-pills-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .mode-pills-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-pill {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .mode-pill:hover {
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+    .mode-pill:active {
+      transform: scale(0.96);
+    }
+    .mode-pill.active {
+      background: var(--liquid-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(41, 121, 255, 0.38);
+    }
+
+    .mode-cost-tag {
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(9, 13, 22, 0.45);
+      color: var(--cyan);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .mode-pill.active .mode-cost-tag {
+      background: rgba(9, 13, 22, 0.32);
+      color: #ffffff;
+    }
+
+    /* Attached Vision Image Preview Chip */
+    .vision-preview-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+    .vision-preview-bar.visible {
+      display: flex;
+    }
+
+    .vision-thumb-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .vision-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .vision-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .vision-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vision-hint {
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .btn-remove-vision {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 61, 113, 0.16);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Input Bar */
+    .composer-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .composer-box:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.14);
+    }
+
+    .composer-tool-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .composer-tool-btn:hover {
+      background: var(--bg-surface-3);
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+    .composer-tool-btn:active {
+      transform: scale(0.93);
+    }
+
+    .composer-tool-btn.recording {
+      background: rgba(255, 61, 113, 0.22);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: micPulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 113, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 61, 113, 0); }
+    }
+
+    .composer-textarea {
+      flex: 1;
+      min-width: 0;
+      max-height: 136px;
+      min-height: 40px;
+      padding: 8px 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14.5px;
+      line-height: 1.55;
+      resize: none;
+      outline: none;
+    }
+    .composer-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-send {
+      width: 42px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--liquid-grad);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(41, 121, 255, 0.38);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-send:hover {
+      filter: brightness(1.1);
+    }
+    .btn-send:active {
+      transform: scale(0.93);
+    }
+    .btn-send.stop-mode {
+      background: linear-gradient(135deg, #ff3d71 0%, #aa00ff 100%);
+    }
+
+    .composer-footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    /* Modal Overlays — Bulletproof: NEVER block taps when hidden */
+    .modal-overlay {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 14, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      animation: modalPop 0.18s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0c1220;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--liquid-grad);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .modal-sub {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .btn-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-modal-close:hover {
+      background: rgba(255, 61, 113, 0.16);
+      color: var(--danger);
+      border-color: rgba(255, 61, 113, 0.4);
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Form Controls inside Modals */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field-input.ltr-input {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-code);
+      font-size: 13px;
+    }
+    .field-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--liquid-grad);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(41, 121, 255, 0.34);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary-full:hover {
+      filter: brightness(1.08);
+    }
+    .btn-primary-full:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost-full {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-ghost-full:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* Protected Settings Lock Box */
+    .api-key-vault {
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d1527 0%, #161430 100%);
+      border: 1px solid rgba(170, 0, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vault-status {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .vault-status.locked {
+      background: rgba(255, 61, 113, 0.16);
+      color: #ff7a9e;
+      border: 1px solid rgba(255, 61, 113, 0.35);
+    }
+    .vault-status.unlocked {
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-unlock {
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--liquid-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .pin-error {
+      font-size: 12px;
+      color: var(--danger);
+      font-weight: 700;
+      display: none;
+    }
+    .pin-error.show {
+      display: block;
+    }
+
+    .api-key-editor {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .api-key-editor.unlocked {
+      display: flex;
+    }
+
+    .pin-lock-panel.hidden {
+      display: none;
+    }
+
+    /* Credit System Modal */
+    .credit-balance-hero {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d1c36 0%, #1b1338 100%);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .credit-hero-num {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.1;
+      background: var(--liquid-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit-hero-num.vip-text {
+      background: var(--vip-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .credit-costs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cost-chip {
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .solution-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .solution-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .solution-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .solution-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .solution-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .btn-solution {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--liquid-grad);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-solution.claimed {
+      background: var(--bg-surface-3);
+      color: var(--success);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+    }
+
+    .energy-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--bg-deep);
+      overflow: hidden;
+      display: none;
+    }
+    .energy-bar-track.active {
+      display: block;
+    }
+    .energy-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--liquid-grad-h);
+      transition: width 0.25s linear;
+    }
+
+    /* Celebratory Login Heart Animation Modal */
+    .heart-celebration-body {
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .heart-stage {
+      position: relative;
+      width: 230px;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .heart-ring {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 229, 255, 0.45);
+      animation: heartRingExpand 1.6s infinite ease-out;
+      pointer-events: none;
+    }
+    .heart-ring.r2 {
+      border-color: rgba(170, 0, 255, 0.45);
+      animation-delay: 0.55s;
+    }
+
+    @keyframes heartRingExpand {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .beating-heart-wrap {
+      position: relative;
+      width: 196px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: lubDubBeat 1.25s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+      filter: drop-shadow(0 0 24px rgba(0, 229, 255, 0.55)) drop-shadow(0 0 42px rgba(170, 0, 255, 0.48));
+    }
+
+    @keyframes lubDubBeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.13); }
+      28% { transform: scale(1.02); }
+      42% { transform: scale(1.18); }
+      70% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .beating-heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .heart-name-overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 132px;
+      padding: 0 8px;
+      margin-top: -10px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(9, 13, 22, 0.9), 0 0 16px rgba(0, 229, 255, 0.75);
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .welcome-bonus-pill {
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--liquid-grad);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 6px 24px rgba(0, 229, 255, 0.38);
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: floatSpark 2.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .sparkle-dot.s1 { top: 18px; right: 36px; background: #00e5ff; animation-delay: 0s; }
+    .sparkle-dot.s2 { top: 30px; left: 32px; background: #aa00ff; animation-delay: 0.4s; }
+    .sparkle-dot.s3 { bottom: 26px; right: 26px; background: #2979ff; animation-delay: 0.8s; }
+    .sparkle-dot.s4 { bottom: 32px; left: 42px; background: #ffbe0b; animation-delay: 1.2s; }
+
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.5; }
+      50% { transform: translateY(-12px) scale(1.3); opacity: 1; }
+    }
+
+    /* Live Preview Sandboxed Iframe Modal */
+    .preview-modal-card {
+      width: 100%;
+      max-width: 1040px;
+      height: 88dvh;
+      max-height: 88dvh;
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      padding: 10px 14px;
+      background: #0c1220;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preview-viewport-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-vp {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-vp.active {
+      background: var(--liquid-grad);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .preview-frame-stage {
+      flex: 1;
+      background: #060911;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: width 0.22s ease;
+    }
+
+    /* Toast Notification Stack (bottom-center/top-center, pointer-events: none) */
+    .toast-stack {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 420px);
+    }
+
+    .toast-item {
+      pointer-events: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #121b30;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      animation: toastIn 0.2s ease;
+    }
+    .toast-item.toast-success {
+      border-color: rgba(0, 230, 118, 0.55);
+      color: #d9ffec;
+    }
+    .toast-item.toast-error {
+      border-color: rgba(255, 61, 113, 0.55);
+      color: #ffd6e0;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Mobile Breakpoints */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(85vw, 312px);
+        min-width: 0;
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.7);
+      }
+
+      .sidebar.collapsed {
+        width: min(85vw, 312px);
+        transform: translateX(105%);
+        opacity: 0;
+        pointer-events: none;
+        border-left-color: transparent;
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+        pointer-events: auto;
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(4, 7, 14, 0.72);
+      }
+
+      .quick-prompts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .msg-bubble {
+        padding: 11px 13px;
+        font-size: 14px;
+      }
+
+      .top-header {
+        padding: 0 10px;
+      }
+
+      .logo-title {
+        font-size: 17px;
+      }
+
+      .credit-badge {
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .logo-produced {
+        font-size: 9.5px;
+      }
+      .mode-pill {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+      .composer-dock {
+        padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop (hidden & pointer-events: none unless .open) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Collapsible Right Sidebar (RTL) -->
+    <aside id="sidebar" class="sidebar" aria-label="الشريط الجانبي للمحادثات">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <div class="sidebar-mini-brand">
+            <span style="color: var(--cyan);">✦</span>
+            <span>سجل محادثات ALTOX</span>
+          </div>
+          <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" title="إغلاق الشريط الجانبي" aria-label="إغلاق الشريط الجانبي">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <button type="button" id="newChatBtn" class="btn-new-chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>محادثة جديدة</span>
+        </button>
+      </div>
+
+      <!-- Celebratory Login Button -->
+      <div class="sidebar-login-box">
+        <button type="button" id="sidebarLoginBtn" class="btn-login-gift">
+          <div class="login-gift-right">
+            <span class="login-avatar" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="login-info">
+              <span id="sidebarLoginTitle" class="login-title">تسجيل الدخول</span>
+              <span id="sidebarLoginSub" class="login-sub">هدية ترحيبية خاصة لك</span>
+            </div>
+          </div>
+          <span id="sidebarLoginBadge" class="login-badge-plus">+1000</span>
+        </button>
+      </div>
+
+      <!-- Past Chats Search Bar -->
+      <div class="sidebar-search-wrap">
+        <span class="sidebar-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="search" id="chatSearchInput" class="sidebar-search-input" placeholder="ابحث في المحادثات السابقة..." autocomplete="off" />
+      </div>
+
+      <!-- Export Chat as TXT / JSON -->
+      <div class="sidebar-export-row">
+        <button type="button" id="exportTxtBtn" class="btn-export" title="تصدير المحادثة الحالية كملف نصي TXT">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تصدير TXT</span>
+        </button>
+        <button type="button" id="exportJsonBtn" class="btn-export" title="تصدير المحادثة الحالية كملف JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>تصدير JSON</span>
+        </button>
+      </div>
+
+      <!-- Saved Chat History -->
+      <div id="chatList" class="chat-list" role="list"></div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <span class="produced-tag">Produced by ALTOX</span>
+        <span class="sidebar-version">v2026 PRO</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-right">
+          <button type="button" id="sidebarToggleBtn" class="icon-btn" title="إظهار / إخفاء القائمة الجانبية" aria-label="تبديل القائمة الجانبية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <div class="brand-logo">
+            <span class="logo-orb" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="#ffffff"/>
+                <circle cx="12" cy="12" r="2.6" fill="#090d16"/>
+              </svg>
+            </span>
+            <div class="logo-text-wrap">
+              <span class="logo-title">ALTOX AI</span>
+              <span class="logo-produced">Produced by ALTOX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-left">
+          <button type="button" id="creditBadgeBtn" class="credit-badge" title="حلول الحصول على الرصيد">
+            <span class="credit-bolt" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <span id="creditCountLabel">100</span>
+            <span class="credit-plus-mini" aria-hidden="true">+</span>
+          </button>
+
+          <button type="button" id="soundToggleBtn" class="icon-btn active-sound" title="المؤثرات الصوتية: مفعّلة" aria-label="تبديل المؤثرات الصوتية">
+            <svg id="soundIconOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="soundIconOff" style="display:none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <button type="button" id="settingsBtn" class="icon-btn" title="الإعدادات والنماذج" aria-label="فتح الإعدادات">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Messages Area -->
+      <section id="chatViewport" class="chat-viewport" aria-live="polite">
+        <div id="chatContainer" class="chat-container"></div>
+      </section>
+
+      <!-- Bottom Multi-Mode Pills & Input Composer -->
+      <footer class="composer-dock">
+        <div class="composer-inner">
+          <!-- Multi-Mode AI Switcher Pills -->
+          <div id="modePillsBar" class="mode-pills-bar" role="tablist" aria-label="أوضاع الذكاء الاصطناعي">
+            <button type="button" class="mode-pill active" data-mode="chat" role="tab" aria-selected="true">
+              <span>💬</span>
+              <span>محادثة عامة</span>
+              <span class="mode-cost-tag">1 رصيد</span>
+            </button>
+            <button type="button" class="mode-pill" data-mode="code" role="tab" aria-selected="false">
+              <span>💻</span>
+              <span>البرمجة الاحترافية</span>
+              <span class="mode-cost-tag">2 رصيد</span>
+            </button>
+            <button type="button" class="mode-pill" data-mode="write" role="tab" aria-selected="false">
+              <span>✍️</span>
+              <span>الكتابة الإبداعية</span>
+              <span class="mode-cost-tag">1 رصيد</span>
+            </button>
+            <button type="button" class="mode-pill" data-mode="image" role="tab" aria-selected="false">
+              <span>🎨</span>
+              <span>توليد الصور Flux</span>
+              <span class="mode-cost-tag">10 رصيد</span>
+            </button>
+            <button type="button" class="mode-pill" data-mode="vision" role="tab" aria-selected="false">
+              <span>👁️</span>
+              <span>تحليل الصور</span>
+              <span class="mode-cost-tag">5 رصيد</span>
+            </button>
+          </div>
+
+          <!-- Vision Image Preview Chip -->
+          <div id="visionPreviewBar" class="vision-preview-bar">
+            <div class="vision-thumb-wrap">
+              <img id="visionThumbImg" class="vision-thumb" src="" alt="الصورة المرفقة للتحليل" />
+              <div class="vision-meta">
+                <span id="visionFileName" class="vision-name">صورة مرفقة</span>
+                <span class="vision-hint">جاهزة للتحليل بنموذج الرؤية (5 رصيد)</span>
+              </div>
+            </div>
+            <button type="button" id="removeVisionBtn" class="btn-remove-vision" title="إزالة الصورة" aria-label="إزالة الصورة المرفقة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="composer-box">
+            <input type="file" id="visionFileInput" accept="image/*" style="display:none;" />
+
+            <button type="button" id="uploadImageBtn" class="composer-tool-btn" title="رفع صورة للتحليل (تحليل الصور)" aria-label="رفع صورة للتحليل">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+
+            <button type="button" id="voiceInputBtn" class="composer-tool-btn" title="الإدخال الصوتي بالعربية" aria-label="تحدث بالصوت">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+
+            <textarea id="promptInput" class="composer-textarea" rows="1" placeholder="اكتب رسالتك بالعربية أو اطلب كوداً أو صورة..."></textarea>
+
+            <button type="button" id="sendBtn" class="btn-send" title="إرسال" aria-label="إرسال الرسالة">
+              <svg id="sendIconDefault" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg id="sendIconStop" style="display:none;" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            </button>
+          </div>
+
+          <div class="composer-footer-note">
+            <span id="activeModeSummary">الوضع الحالي: محادثة عامة • Llama 3.3 70B</span>
+            <span style="direction:ltr; font-weight:800; color: var(--cyan);">Produced by ALTOX</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="assertive"></div>
+
+  <!-- MODAL 1: Protected Settings Modal -->
+  <div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <div>
+            <h2 id="settingsModalTitle" class="modal-title">إعدادات ALTOX AI ونماذج Groq</h2>
+            <p class="modal-sub">تخصيص النماذج وقفل مفتاح API للمطور</p>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="settingsModal" aria-label="إغلاق الإعدادات">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Protected Groq API Key Vault -->
+        <div class="api-key-vault">
+          <div class="vault-header">
+            <span style="font-weight: 800; font-size: 13.5px;">🔑 مفتاح Groq API</span>
+            <span id="vaultStatusBadge" class="vault-status locked">🔒 محمي برمز PIN</span>
+          </div>
+
+          <!-- PIN Lock Screen -->
+          <div id="pinLockPanel" class="pin-lock-panel">
+            <p style="margin: 0 0 8px; font-size: 12px; color: var(--text-soft);">
+              حقل مفتاح Groq API مقفل لحمايته. أدخل رمز PIN الخاص بالمطور لفتحه (يُعاد القفل تلقائياً عند إغلاق النافذة).
+            </p>
+            <div class="pin-row">
+              <input type="password" id="devPinInput" class="field-input ltr-input" placeholder="Enter Developer PIN..." autocomplete="off" />
+              <button type="button" id="unlockPinBtn" class="btn-unlock">فتح القفل</button>
+            </div>
+            <div id="pinErrorMsg" class="pin-error" style="margin-top: 6px;">رمز PIN غير صحيح! يرجى التحقق والمحاولة مجدداً.</div>
+          </div>
+
+          <!-- Unlocked Groq API Key Field -->
+          <div id="apiKeyEditorPanel" class="api-key-editor">
+            <label class="field-label" for="groqApiKeyInput">
+              <span>أدخل مفتاح Groq API الخاص بك</span>
+              <span style="color: var(--success); font-size: 11px;">مفتوح مؤقتاً</span>
+            </label>
+            <div class="pin-row">
+              <input type="password" id="groqApiKeyInput" class="field-input ltr-input" placeholder="gsk_..." autocomplete="off" />
+              <button type="button" id="toggleKeyVisibilityBtn" class="btn-secondary-sm" title="إظهار أو إخفاء المفتاح">👁️</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="clearApiKeyBtn" class="btn-secondary-sm" style="color: var(--danger);">حذف المفتاح</button>
+              <button type="button" id="relockNowBtn" class="btn-secondary-sm">إعادة القفل الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separate Groq Model IDs -->
+        <div class="field-group">
+          <label class="field-label" for="modelChatInput">
+            <span>💬 نموذج المحادثة العامة (Chat Model)</span>
+          </label>
+          <input type="text" id="modelChatInput" class="field-input ltr-input" dir="ltr" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="modelCodeInput">
+            <span>💻 نموذج البرمجة الاحترافية (Coding Model)</span>
+          </label>
+          <input type="text" id="modelCodeInput" class="field-input ltr-input" dir="ltr" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="modelWriteInput">
+            <span>✍️ نموذج الكتابة الإبداعية (Writing Model)</span>
+          </label>
+          <input type="text" id="modelWriteInput" class="field-input ltr-input" dir="ltr" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="modelVisionInput">
+            <span>👁️ نموذج تحليل الصور (Vision Model)</span>
+          </label>
+          <input type="text" id="modelVisionInput" class="field-input ltr-input" dir="ltr" />
+        </div>
+
+        <button type="button" id="saveSettingsBtn" class="btn-primary-full">حفظ الإعدادات</button>
+        <button type="button" id="resetModelsBtn" class="btn-ghost-full">استعادة النماذج الافتراضية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Credit System Modal ("A Solution to Obtain") -->
+  <div id="creditsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon-badge" aria-hidden="true">⚡</span>
+          <div>
+            <h2 id="creditsModalTitle" class="modal-title">حلول الحصول على الرصيد</h2>
+            <p class="modal-sub">A Solution to Obtain — اشحن رصيدك فوراً مجاناً</p>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="creditsModal" aria-label="إغلاق نافذة الرصيد">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="credit-balance-hero">
+          <div>
+            <div style="font-size: 12px; color: var(--text-soft); font-weight: 700;">رصيدك الحالي</div>
+            <div id="modalCreditBalance" class="credit-hero-num">100</div>
+          </div>
+          <div style="text-align: left;">
+            <div style="font-size: 11px; color: var(--cyan); font-weight: 800; margin-bottom: 4px;">تكلفة الأوضاع</div>
+            <div class="credit-costs-strip">
+              <span class="cost-chip">محادثة: 1</span>
+              <span class="cost-chip">برمجة: 2</span>
+              <span class="cost-chip">كتابة: 1</span>
+              <span class="cost-chip">صور: 10</span>
+              <span class="cost-chip">رؤية: 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Daily +100 Bonus -->
+        <div class="solution-card">
+          <div class="solution-top">
+            <div class="solution-info">
+              <span class="solution-title">🎁 الهدية اليومية (+100 رصيد)</span>
+              <span class="solution-desc">احصل على 100 رصيد مجاني مرة كل يوم</span>
+            </div>
+            <button type="button" id="claimDailyBtn" class="btn-solution">استلام +100</button>
+          </div>
+        </div>
+
+        <!-- 2. 10-second Energy Boost (+50 credits) -->
+        <div class="solution-card">
+          <div class="solution-top">
+            <div class="solution-info">
+              <span class="solution-title">🔋 شحن الطاقة السريع (+50 رصيد)</span>
+              <span class="solution-desc">انتظر 10 ثوانٍ فقط لشحن 50 رصيد إضافي</span>
+            </div>
+            <button type="button" id="energyBoostBtn" class="btn-solution">شحن +50</button>
+          </div>
+          <div id="energyBarTrack" class="energy-bar-track">
+            <div id="energyBarFill" class="energy-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- 3. Share Link Bonus (+150 credits) -->
+        <div class="solution-card">
+          <div class="solution-top">
+            <div class="solution-info">
+              <span class="solution-title">🔗 مشاركة الرابط (+150 رصيد)</span>
+              <span class="solution-desc">انسخ رابط منصة ALTOX AI وشاركه مع أصدقائك</span>
+            </div>
+            <button type="button" id="shareLinkBtn" class="btn-solution">مشاركة +150</button>
+          </div>
+        </div>
+
+        <!-- 4. Promo Code "ALTOX2026" (+300 credits) -->
+        <div class="solution-card">
+          <div class="solution-info">
+            <span class="solution-title">🎟️ كود الهدية الترويجي (+300 رصيد)</span>
+            <span class="solution-desc">أدخل الكود الترويجي مثل ALTOX2026 للحصول على 300 رصيد</span>
+          </div>
+          <div class="pin-row">
+            <input type="text" id="promoCodeInput" class="field-input ltr-input" placeholder="ALTOX2026" autocomplete="off" />
+            <button type="button" id="redeemPromoBtn" class="btn-unlock">تفعيل</button>
+          </div>
+        </div>
+
+        <!-- 5. Developer Master Code "ALTOX-VIP-ALI" (∞ VIP) -->
+        <div class="solution-card" style="border-color: rgba(255, 190, 11, 0.36); background: linear-gradient(135deg, #15152b 0%, #1d1229 100%);">
+          <div class="solution-info">
+            <span class="solution-title" style="color: var(--gold);">👑 كود المطور الرئيسي (∞ VIP غير محدود)</span>
+            <span class="solution-desc">أدخل كود المطور الرئيسي لتفعيل الرصيد اللانهائي ∞ VIP</span>
+          </div>
+          <div class="pin-row">
+            <input type="text" id="vipCodeInput" class="field-input ltr-input" placeholder="ALTOX-VIP-..." autocomplete="off" />
+            <button type="button" id="redeemVipBtn" class="btn-unlock" style="background: var(--vip-grad);">تفعيل VIP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Celebratory Login Name Modal -->
+  <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon-badge" aria-hidden="true">✨</span>
+          <div>
+            <h2 id="loginModalTitle" class="modal-title">تسجيل الدخول إلى ALTOX AI</h2>
+            <p class="modal-sub">احصل على هدية ترحيبية فورية +1000 رصيد</p>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="loginModal" aria-label="إغلاق نافذة تسجيل الدخول">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="loginNameInput">أدخل اسمك ليظهر داخل القلب المتوهج</label>
+          <input type="text" id="loginNameInput" class="field-input" placeholder="مثال: علي، سارة، أحمد..." maxlength="28" autocomplete="name" />
+        </div>
+        <button type="button" id="submitLoginBtn" class="btn-primary-full">دخول واستلام +1000 رصيد 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Celebratory Beating Glowing Heart Modal -->
+  <div id="heartGiftModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="heartGiftTitle">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="heart-celebration-body">
+        <span class="sparkle-dot s1" aria-hidden="true"></span>
+        <span class="sparkle-dot s2" aria-hidden="true"></span>
+        <span class="sparkle-dot s3" aria-hidden="true"></span>
+        <span class="sparkle-dot s4" aria-hidden="true"></span>
+
+        <div class="welcome-produced-pill">Produced by ALTOX</div>
+
+        <div class="heart-stage">
+          <div class="heart-ring" aria-hidden="true"></div>
+          <div class="heart-ring r2" aria-hidden="true"></div>
+
+          <div class="beating-heart-wrap">
+            <svg class="beating-heart-svg" viewBox="0 0 220 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="altoxHeartGrad" x1="20" y1="20" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00e5ff"/>
+                  <stop offset="50%" stop-color="#2979ff"/>
+                  <stop offset="100%" stop-color="#aa00ff"/>
+                </linearGradient>
+                <linearGradient id="altoxHeartStroke" x1="0" y1="0" x2="220" y2="205" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#84ffff"/>
+                  <stop offset="50%" stop-color="#e040fb"/>
+                  <stop offset="100%" stop-color="#00e5ff"/>
+                </linearGradient>
+              </defs>
+              <path d="M110 192C110 192 18 134 18 72C18 39 44 16 74 16C92 16 104 26 110 37C116 26 128 16 146 16C176 16 202 39 202 72C202 134 110 192 110 192Z" fill="url(#altoxHeartGrad)" stroke="url(#altoxHeartStroke)" stroke-width="4"/>
+            </svg>
+            <div id="heartUserName" class="heart-name-overlay" style="margin-top: -16px;">مبدع</div>
+          </div>
+        </div>
+
+        <h2 id="heartGiftTitle" class="welcome-title" style="font-size: 22px; margin: 0;">أهلاً بك في <span>ALTOX AI</span>!</h2>
+        <p id="heartGiftSub" style="margin: 0; font-size: 13.5px; color: var(--text-soft);">تم تفعيل هديتك الترحيبية بنجاح، استمتع بكامل قدرات الذكاء الاصطناعي.</p>
+        <div id="heartBonusBadge" class="welcome-bonus-pill">+1000 رصيد ترحيبي</div>
+        <button type="button" id="closeHeartModalBtn" class="btn-primary-full">ابدأ المحادثة الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Live Preview Sandboxed Iframe Modal -->
+  <div id="livePreviewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="livePreviewTitle">
+    <div class="preview-modal-card">
+      <div class="preview-toolbar">
+        <div class="modal-title-group">
+          <span class="modal-icon-badge" style="width:32px;height:32px;" aria-hidden="true">⚡</span>
+          <div>
+            <h2 id="livePreviewTitle" class="modal-title" style="font-size: 14.5px;">المعاينة الحية للكود — ALTOX AI</h2>
+            <p class="modal-sub">بيئة تشغيل معزولة وآمنة (Sandboxed Iframe)</p>
+          </div>
+        </div>
+
+        <div class="preview-viewport-btns">
+          <button type="button" class="btn-vp active" data-vp="100%">سطح المكتب</button>
+          <button type="button" class="btn-vp" data-vp="768px">تابلت</button>
+          <button type="button" class="btn-vp" data-vp="380px">جوال</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" id="refreshPreviewBtn" class="btn-secondary-sm">🔄 تحديث</button>
+          <button type="button" id="copyPreviewCodeBtn" class="btn-secondary-sm">📋 نسخ</button>
+          <button type="button" class="btn-modal-close" data-close-modal="livePreviewModal" aria-label="إغلاق المعاينة الحية">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-frame-stage">
+        <iframe id="livePreviewIframe" class="preview-iframe" sandbox="allow-scripts allow-modals allow-forms" title="ALTOX Live Code Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. BULLETPROOF STORAGE (try-catch localStorage + in-memory fallback)
+      ===================================================================== */
+      const SafeStorage = (() => {
+        const mem = Object.create(null);
+        let nativeOk = false;
+        try {
+          const k = '__altox_probe__';
+          window.localStorage.setItem(k, '1');
+          window.localStorage.removeItem(k);
+          nativeOk = true;
+        } catch (err) {
+          nativeOk = false;
+        }
+
+        return {
+          get(key, fallback = null) {
+            try {
+              if (nativeOk) {
+                const val = window.localStorage.getItem(key);
+                if (val !== null) return val;
+              }
+            } catch (err) {
+              nativeOk = false;
+            }
+            return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : fallback;
+          },
+          set(key, value) {
+            const str = String(value);
+            mem[key] = str;
+            try {
+              if (nativeOk) {
+                window.localStorage.setItem(key, str);
+              }
+            } catch (err) {
+              if (err && (err.name === 'QuotaExceededError' || err.code === 22)) {
+                // Trim embedded image data in archived chats if storage quota is hit
+                try {
+                  const rawChats = mem['altox_chats_v1'];
+                  if (rawChats) {
+                    const parsed = JSON.parse(rawChats);
+                    if (Array.isArray(parsed)) {
+                      parsed.forEach((c) => {
+                        if (Array.isArray(c.messages) && c.messages.length > 10) {
+                          c.messages.slice(0, -10).forEach((m) => {
+                            if (m.imageDataUrl && m.imageDataUrl.length > 5000) {
+                              m.imageDataUrl = '';
+                            }
+                          });
+                        }
+                      });
+                      const compact = JSON.stringify(parsed);
+                      mem['altox_chats_v1'] = compact;
+                      if (nativeOk) window.localStorage.setItem('altox_chats_v1', compact);
+                      return;
+                    }
+                  }
+                } catch (e2) {
+                  // Ignore cleanup error
+                }
+              }
+              nativeOk = false;
+            }
+          },
+          remove(key) {
+            delete mem[key];
+            try {
+              if (nativeOk) window.localStorage.removeItem(key);
+            } catch (err) {
+              nativeOk = false;
+            }
+          },
+          getJSON(key, fallback) {
+            try {
+              const raw = this.get(key, null);
+              return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+              return fallback;
+            }
+          },
+          setJSON(key, obj) {
+            try {
+              this.set(key, JSON.stringify(obj));
+            } catch (err) {
+              // Safe fallback
+            }
+          }
+        };
+      })();
+
+      /* =====================================================================
+         2. CONSTANTS & STATE
+      ===================================================================== */
+      const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+      const DEVELOPER_PIN = 'ALTOX#94X@2026!PRO';
+      const PROMO_CODE = 'ALTOX2026';
+      const VIP_MASTER_CODE = 'ALTOX-VIP-ALI';
+
+      const DEFAULT_MODELS = {
+        chat: 'llama-3.3-70b-versatile',
+        code: 'qwen-2.5-coder-32b',
+        write: 'llama-3.1-8b-instant',
+        vision: 'llama-3.2-90b-vision-preview'
+      };
+
+      const MODE_CONFIG = {
+        chat: {
+          id: 'chat',
+          label: 'محادثة عامة',
+          shortLabel: 'محادثة',
+          cost: 1,
+          systemPrompt: 'أنت ALTOX AI، مساعد ذكاء اصطناعي عربي فائق الذكاء والسرعة (Produced by ALTOX). أجب بوضوح ودقة وبأسلوب منظم وودود باللغة العربية ما لم يطلب المستخدم لغة أخرى. استخدم تنسيق Markdown عند الحاجة لتوضيح الإجابة.'
+        },
+        code: {
+          id: 'code',
+          label: 'البرمجة الاحترافية',
+          shortLabel: 'برمجة',
+          cost: 2,
+          systemPrompt: 'أنت ALTOX AI في وضع البرمجة الاحترافية (Pro Coding Mode — Produced by ALTOX). قدّم أكواداً نظيفة وكاملة وجاهزة للإنتاج مع شرح عربي موجز وواضح. ضع كل كود داخل كتل Markdown محددة اللغة مثل ```html أو ```javascript أو ```python. عند طلب واجهة أو صفحة ويب، يفضل تقديم كود HTML/CSS/JS متكامل في ملف واحد ليعمل مباشرة في المعاينة الحية.'
+        },
+        write: {
+          id: 'write',
+          label: 'الكتابة الإبداعية',
+          shortLabel: 'كتابة',
+          cost: 1,
+          systemPrompt: 'أنت ALTOX AI في وضع الكتابة الإبداعية (Creative Writing Mode — Produced by ALTOX). اكتب نصوصاً عربية بليغة وجذابة ومبتكرة، سواء كانت قصصاً أو مقالات أو إعلانات تسويقية أو سيناريوهات أو خواطر، بأسلوب أدبي رفيع ومشوق.'
+        },
+        image: {
+          id: 'image',
+          label: 'توليد الصور Flux',
+          shortLabel: 'توليد صور',
+          cost: 10,
+          systemPrompt: ''
+        },
+        vision: {
+          id: 'vision',
+          label: 'تحليل الصور',
+          shortLabel: 'تحليل صور',
+          cost: 5,
+          systemPrompt: 'أنت ALTOX AI في وضع تحليل الصور (Image Vision Analysis — Produced by ALTOX). قم بتحليل الصورة المرفقة بدقة عالية باللغة العربية، واشرح تفاصيلها أو أجب عن أسئلة المستخدم حولها بوضوح واحترافية.'
+        }
+      };
+
+      const state = {
+        credits: parseInt(SafeStorage.get('altox_credits', '100'), 10),
+        vipUnlimited: SafeStorage.get('altox_vip', '0') === '1',
+        soundEnabled: SafeStorage.get('altox_sound', '1') === '1',
+        apiKey: SafeStorage.get('altox_groq_key', ''),
+        models: Object.assign({}, DEFAULT_MODELS, SafeStorage.getJSON('altox_models', {})),
+        userName: SafeStorage.get('altox_user_name', ''),
+        welcomeClaimed: SafeStorage.get('altox_welcome_claimed', '0') === '1',
+        lastDailyClaim: SafeStorage.get('altox_daily_date', ''),
+        promoRedeemed: SafeStorage.get('altox_promo_used', '0') === '1',
+        activeMode: SafeStorage.get('altox_mode', 'chat'),
+        chats: SafeStorage.getJSON('altox_chats_v1', []),
+        activeChatId: SafeStorage.get('altox_active_chat_v1', null),
+        settingsUnlocked: false,
+        attachedImage: null, // { dataUrl, name }
+        isGenerating: false,
+        abortController: null,
+        energyTimerId: null,
+        activeSpeechMsgId: null,
+        livePreviewCode: '',
+        sidebarOpenDesktop: SafeStorage.get('altox_sidebar_desktop', '1') === '1'
+      };
+
+      if (Number.isNaN(state.credits) || state.credits < 0) state.credits = 100;
+      if (!MODE_CONFIG[state.activeMode]) state.activeMode = 'chat';
+      if (!Array.isArray(state.chats)) state.chats = [];
+
+      /* =====================================================================
+         3. WEB AUDIO SOUND EFFECTS SYNTHESIZER (Ultra-fast, zero external files)
+      ===================================================================== */
+      const SoundFX = (() => {
+        let ctx = null;
+
+        function ensureCtx() {
+          if (!state.soundEnabled) return null;
+          try {
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            return ctx;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function tone(freq, duration, type = 'sine', vol = 0.08, delay = 0) {
+          const audio = ensureCtx();
+          if (!audio) return;
+          try {
+            const now = audio.currentTime + delay;
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(audio.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (err) {
+            // Ignore audio errors
+          }
+        }
+
+        return {
+          tap() { tone(620, 0.055, 'triangle', 0.055); },
+          send() {
+            tone(440, 0.08, 'sine', 0.06, 0);
+            tone(680, 0.11, 'sine', 0.06, 0.045);
+          },
+          receive() {
+            tone(523.25, 0.12, 'sine', 0.055, 0);
+            tone(783.99, 0.16, 'sine', 0.055, 0.07);
+          },
+          success() {
+            tone(523.25, 0.12, 'triangle', 0.07, 0);
+            tone(659.25, 0.12, 'triangle', 0.07, 0.08);
+            tone(783.99, 0.22, 'triangle', 0.08, 0.16);
+          },
+          reward() {
+            tone(523.25, 0.14, 'sine', 0.08, 0);
+            tone(659.25, 0.14, 'sine', 0.08, 0.09);
+            tone(783.99, 0.14, 'sine', 0.08, 0.18);
+            tone(1046.5, 0.32, 'triangle', 0.09, 0.27);
+          },
+          vip() {
+            tone(440, 0.15, 'triangle', 0.08, 0);
+            tone(554.37, 0.15, 'triangle', 0.08, 0.08);
+            tone(659.25, 0.15, 'triangle', 0.08, 0.16);
+            tone(880, 0.2, 'sine', 0.09, 0.24);
+            tone(1318.5, 0.4, 'sine', 0.09, 0.34);
+          },
+          unlock() {
+            tone(740, 0.09, 'sine', 0.07, 0);
+            tone(987.77, 0.16, 'sine', 0.07, 0.07);
+          },
+          error() {
+            tone(240, 0.14, 'sawtooth', 0.05, 0);
+            tone(180, 0.18, 'sawtooth', 0.05, 0.11);
+          }
+        };
+      })();
+
+      /* =====================================================================
+         4. DOM REFERENCES
+      ===================================================================== */
+      const dom = {
+        sidebar: document.getElementById('sidebar'),
+        sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+        sidebarToggleBtn: document.getElementById('sidebarToggleBtn'),
+        sidebarCloseBtn: document.getElementById('sidebarCloseBtn'),
+        newChatBtn: document.getElementById('newChatBtn'),
+        sidebarLoginBtn: document.getElementById('sidebarLoginBtn'),
+        sidebarLoginTitle: document.getElementById('sidebarLoginTitle'),
+        sidebarLoginSub: document.getElementById('sidebarLoginSub'),
+        sidebarLoginBadge: document.getElementById('sidebarLoginBadge'),
+        chatSearchInput: document.getElementById('chatSearchInput'),
+        exportTxtBtn: document.getElementById('exportTxtBtn'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        chatList: document.getElementById('chatList'),
+        creditBadgeBtn: document.getElementById('creditBadgeBtn'),
+        creditCountLabel: document.getElementById('creditCountLabel'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        chatViewport: document.getElementById('chatViewport'),
+        chatContainer: document.getElementById('chatContainer'),
+        modePillsBar: document.getElementById('modePillsBar'),
+        visionFileInput: document.getElementById('visionFileInput'),
+        uploadImageBtn: document.getElementById('uploadImageBtn'),
+        visionPreviewBar: document.getElementById('visionPreviewBar'),
+        visionThumbImg: document.getElementById('visionThumbImg'),
+        visionFileName: document.getElementById('visionFileName'),
+        removeVisionBtn: document.getElementById('removeVisionBtn'),
+        voiceInputBtn: document.getElementById('voiceInputBtn'),
+        promptInput: document.getElementById('promptInput'),
+        sendBtn: document.getElementById('sendBtn'),
+        sendIconDefault: document.getElementById('sendIconDefault'),
+        sendIconStop: document.getElementById('sendIconStop'),
+        activeModeSummary: document.getElementById('activeModeSummary'),
+        toastStack: document.getElementById('toastStack'),
+        // Settings Modal
+        settingsModal: document.getElementById('settingsModal'),
+        vaultStatusBadge: document.getElementById('vaultStatusBadge'),
+        pinLockPanel: document.getElementById('pinLockPanel'),
+        devPinInput: document.getElementById('devPinInput'),
+        unlockPinBtn: document.getElementById('unlockPinBtn'),
+        pinErrorMsg: document.getElementById('pinErrorMsg'),
+        apiKeyEditorPanel: document.getElementById('apiKeyEditorPanel'),
+        groqApiKeyInput: document.getElementById('groqApiKeyInput'),
+        toggleKeyVisibilityBtn: document.getElementById('toggleKeyVisibilityBtn'),
+        clearApiKeyBtn: document.getElementById('clearApiKeyBtn'),
+        relockNowBtn: document.getElementById('relockNowBtn'),
+        modelChatInput: document.getElementById('modelChatInput'),
+        modelCodeInput: document.getElementById('modelCodeInput'),
+        modelWriteInput: document.getElementById('modelWriteInput'),
+        modelVisionInput: document.getElementById('modelVisionInput'),
+        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+        resetModelsBtn: document.getElementById('resetModelsBtn'),
+        // Credits Modal
+        creditsModal: document.getElementById('creditsModal'),
+        modalCreditBalance: document.getElementById('modalCreditBalance'),
+        claimDailyBtn: document.getElementById('claimDailyBtn'),
+        energyBoostBtn: document.getElementById('energyBoostBtn'),
+        energyBarTrack: document.getElementById('energyBarTrack'),
+        energyBarFill: document.getElementById('energyBarFill'),
+        shareLinkBtn: document.getElementById('shareLinkBtn'),
+        promoCodeInput: document.getElementById('promoCodeInput'),
+        redeemPromoBtn: document.getElementById('redeemPromoBtn'),
+        vipCodeInput: document.getElementById('vipCodeInput'),
+        redeemVipBtn: document.getElementById('redeemVipBtn'),
+        // Login & Heart Modals
+        loginModal: document.getElementById('loginModal'),
+        loginNameInput: document.getElementById('loginNameInput'),
+        submitLoginBtn: document.getElementById('submitLoginBtn'),
+        heartGiftModal: document.getElementById('heartGiftModal'),
+        heartUserName: document.getElementById('heartUserName'),
+        heartGiftSub: document.getElementById('heartGiftSub'),
+        heartBonusBadge: document.getElementById('heartBonusBadge'),
+        closeHeartModalBtn: document.getElementById('closeHeartModalBtn'),
+        // Live Preview Modal
+        livePreviewModal: document.getElementById('livePreviewModal'),
+        livePreviewIframe: document.getElementById('livePreviewIframe'),
+        refreshPreviewBtn: document.getElementById('refreshPreviewBtn'),
+        copyPreviewCodeBtn: document.getElementById('copyPreviewCodeBtn')
+      };
+
+      // Map storing raw code strings by unique block ID for lossless Copy & Live Preview
+      const codeRegistry = new Map();
+      let codeBlockSeq = 0;
+
+      /* =====================================================================
+         5. UTILITIES: ESCAPING, TOASTS, CLIPBOARD, DOWNLOAD
+      ===================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type = 'info') {
+        const el = document.createElement('div');
+        el.className = 'toast-item' + (type === 'success' ? ' toast-success' : type === 'error' ? ' toast-error' : '');
+        el.textContent = message;
+        dom.toastStack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {
+          // Fallback below
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function downloadBlob(content, filename, mimeType) {
+        try {
+          const blob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (err) {
+          showToast('تعذر بدء التحميل في هذا المتصفح', 'error');
+        }
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatTime(ts) {
+        try {
+          return new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        } catch (err) {
+          return '';
+        }
+      }
+
+      /* =====================================================================
+         6. BUILT-IN SYNTAX HIGHLIGHTER (Single-pass Raw Tokenizer)
+      ===================================================================== */
+      const SyntaxHighlighter = (() => {
+        const JS_KW = new Set(['const','let','var','function','return','if','else','for','while','do','switch','case','break','continue','default','try','catch','finally','throw','new','class','extends','super','import','export','from','async','await','typeof','instanceof','in','of','true','false','null','undefined','this','static','get','set','yield']);
+        const PY_KW = new Set(['def','class','return','if','elif','else','for','while','break','continue','pass','try','except','finally','raise','import','from','as','with','lambda','yield','in','is','not','and','or','True','False','None','self','async','await','global','nonlocal']);
+        const CSS_KW = new Set(['@media','@keyframes','@import','@font-face','@supports','!important','from','to']);
+
+        function highlightHTML(code) {
+          const tokenRegex = /(<!--[\s\S]*?-->)|(<!DOCTYPE[^>]*>)|(<\/?[a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*?)(\/?>)/gi;
+          let out = '';
+          let last = 0;
+          let m;
+          while ((m = tokenRegex.exec(code)) !== null) {
+            if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+            if (m[1]) {
+              out += '<span class="tok-com">' + escapeHtml(m[1]) + '</span>';
+            } else if (m[2]) {
+              out += '<span class="tok-kw">' + escapeHtml(m[2]) + '</span>';
+            } else {
+              const tagPart = m[3];
+              const attrs = m[4] || '';
+              const closeBracket = m[5];
+              out += '<span class="tok-tag">' + escapeHtml(tagPart) + '</span>';
+              if (attrs) {
+                out += attrs.replace(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>`]+)|([a-zA-Z_:][-a-zA-Z0-9_:.]*)|(\s+)/g, (am, name, eq, val, solo, ws) => {
+                  if (ws) return ws;
+                  if (solo) return '<span class="tok-attr">' + escapeHtml(solo) + '</span>';
+                  return '<span class="tok-attr">' + escapeHtml(name) + '</span>' + escapeHtml(eq) + '<span class="tok-str">' + escapeHtml(val) + '</span>';
+                });
+              }
+              out += '<span class="tok-tag">' + escapeHtml(closeBracket) + '</span>';
+            }
+            last = tokenRegex.lastIndex;
+          }
+          if (last < code.length) out += escapeHtml(code.slice(last));
+          return out;
+        }
+
+        function highlightCSS(code) {
+          const tokenRegex = /(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[a-zA-Z-]+)|([a-zA-Z-]+)(\s*:)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|dvh|s|ms|deg|fr)?\b)|([{}();,:])/g;
+          let out = '';
+          let last = 0;
+          let m;
+          while ((m = tokenRegex.exec(code)) !== null) {
+            if (m.index > last) {
+              const plain = code.slice(last, m.index);
+              out += escapeHtml(plain).replace(/([.#][a-zA-Z0-9_-]+)/g, '<span class="tok-tag">$1</span>');
+            }
+            if (m[1]) out += '<span class="tok-com">' + escapeHtml(m[1]) + '</span>';
+            else if (m[2]) out += '<span class="tok-str">' + escapeHtml(m[2]) + '</span>';
+            else if (m[3]) out += '<span class="tok-kw">' + escapeHtml(m[3]) + '</span>';
+            else if (m[4]) out += '<span class="tok-prop">' + escapeHtml(m[4]) + '</span>' + escapeHtml(m[5]);
+            else if (m[6]) out += '<span class="tok-num">' + escapeHtml(m[6]) + '</span>';
+            else if (m[7]) out += '<span class="tok-punc">' + escapeHtml(m[7]) + '</span>';
+            last = tokenRegex.lastIndex;
+          }
+          if (last < code.length) out += escapeHtml(code.slice(last));
+          return out;
+        }
+
+        function highlightJSON(code) {
+          const tokenRegex = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\]:,])/g;
+          let out = '';
+          let last = 0;
+          let m;
+          while ((m = tokenRegex.exec(code)) !== null) {
+            if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+            if (m[1] && m[2]) {
+              out += '<span class="tok-prop">' + escapeHtml(m[1]) + '</span>' + escapeHtml(m[2]);
+            } else if (m[1]) {
+              out += '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+            } else if (m[3]) {
+              out += '<span class="tok-kw">' + escapeHtml(m[3]) + '</span>';
+            } else if (m[4]) {
+              out += '<span class="tok-num">' + escapeHtml(m[4]) + '</span>';
+            } else if (m[5]) {
+              out += '<span class="tok-punc">' + escapeHtml(m[5]) + '</span>';
+            }
+            last = tokenRegex.lastIndex;
+          }
+          if (last < code.length) out += escapeHtml(code.slice(last));
+          return out;
+        }
+
+        function highlightGeneric(code, lang) {
+          const isPy = lang === 'python' || lang === 'py';
+          const isSql = lang === 'sql';
+          const isBash = lang === 'bash' || lang === 'sh' || lang === 'shell';
+          const kwSet = isPy ? PY_KW : isSql ? new Set(['SELECT','FROM','WHERE','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','JOIN','LEFT','RIGHT','INNER','ON','ORDER','BY','GROUP','LIMIT','AS','AND','OR','NOT','NULL','PRIMARY','KEY']) : JS_KW;
+
+          const tokenRegex = isPy
+            ? /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[^\n]*)|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z_]\w*\b)|([{}()\[\];,.])/g
+            : isBash
+              ? /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[^\n]*)|(\$\{?[a-zA-Z_]\w*\}?)|(\b[a-zA-Z_]\w*\b)|([|&;<>])/g
+              : isSql
+                ? /('(?:''|[^'])*'|"(?:""|[^"])*")|(--[^\n]*|\/\*[\s\S]*?\*\/)|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z_]\w*\b)|([(),;.])/g
+                : /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z_$]\w*\b)|([{}()\[\];,.=+\-*/<>!&|?:])/g;
+
+          let out = '';
+          let last = 0;
+          let m;
+          while ((m = tokenRegex.exec(code)) !== null) {
+            if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+            if (isBash) {
+              if (m[1]) out += '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+              else if (m[2]) out += '<span class="tok-com">' + escapeHtml(m[2]) + '</span>';
+              else if (m[3]) out += '<span class="tok-fn">' + escapeHtml(m[3]) + '</span>';
+              else if (m[4]) out += '<span class="tok-prop">' + escapeHtml(m[4]) + '</span>';
+              else if (m[5]) out += '<span class="tok-op">' + escapeHtml(m[5]) + '</span>';
+            } else if (isPy) {
+              if (m[1]) out += '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+              else if (m[2]) out += '<span class="tok-com">' + escapeHtml(m[2]) + '</span>';
+              else if (m[3]) out += '<span class="tok-num">' + escapeHtml(m[3]) + '</span>';
+              else if (m[4]) {
+                const w = m[4];
+                if (kwSet.has(w)) out += '<span class="tok-kw">' + escapeHtml(w) + '</span>';
+                else if (code[tokenRegex.lastIndex] === '(') out += '<span class="tok-fn">' + escapeHtml(w) + '</span>';
+                else out += escapeHtml(w);
+              } else if (m[5]) out += '<span class="tok-punc">' + escapeHtml(m[5]) + '</span>';
+            } else if (isSql) {
+              if (m[1]) out += '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+              else if (m[2]) out += '<span class="tok-com">' + escapeHtml(m[2]) + '</span>';
+              else if (m[3]) out += '<span class="tok-num">' + escapeHtml(m[3]) + '</span>';
+              else if (m[4]) {
+                const w = m[4];
+                if (kwSet.has(w.toUpperCase())) out += '<span class="tok-kw">' + escapeHtml(w) + '</span>';
+                else out += escapeHtml(w);
+              } else if (m[5]) out += '<span class="tok-punc">' + escapeHtml(m[5]) + '</span>';
+            } else {
+              if (m[1]) out += '<span class="tok-com">' + escapeHtml(m[1]) + '</span>';
+              else if (m[2]) out += '<span class="tok-str">' + escapeHtml(m[2]) + '</span>';
+              else if (m[3]) out += '<span class="tok-num">' + escapeHtml(m[3]) + '</span>';
+              else if (m[4]) {
+                const w = m[4];
+                if (kwSet.has(w)) out += '<span class="tok-kw">' + escapeHtml(w) + '</span>';
+                else if (code[tokenRegex.lastIndex] === '(') out += '<span class="tok-fn">' + escapeHtml(w) + '</span>';
+                else out += escapeHtml(w);
+              } else if (m[5]) out += '<span class="tok-op">' + escapeHtml(m[5]) + '</span>';
+            }
+            last = tokenRegex.lastIndex;
+          }
+          if (last < code.length) out += escapeHtml(code.slice(last));
+          return out;
+        }
+
+        return {
+          highlight(rawCode, lang) {
+            const l = (lang || '').toLowerCase().trim();
+            if (l === 'html' || l === 'htm' || l === 'xml' || l === 'svg') return highlightHTML(rawCode);
+            if (l === 'css') return highlightCSS(rawCode);
+            if (l === 'json') return highlightJSON(rawCode);
+            return highlightGeneric(rawCode, l);
+          }
+        };
+      })();
+
+      /* =====================================================================
+         7. MARKDOWN + CODE TOOLS RENDERER
+      ===================================================================== */
+      function isPreviewableHtml(lang, rawCode) {
+        const l = (lang || '').toLowerCase().trim();
+        if (l === 'html' || l === 'htm') return true;
+        if (!l && /<(!doctype|html|head|body|style|div|canvas|svg|script)\b/i.test(rawCode)) return true;
+        return false;
+      }
+
+      function renderCodeBlock(rawCode, lang) {
+        const cleanLang = (lang || 'text').trim().toLowerCase();
+        const id = 'cb_' + (++codeBlockSeq);
+        codeRegistry.set(id, rawCode);
+        const highlighted = SyntaxHighlighter.highlight(rawCode, cleanLang);
+        const canPreview = isPreviewableHtml(cleanLang, rawCode);
+        const displayLang = escapeHtml(cleanLang || 'code');
+
+        return (
+          '<div class="code-block-wrapper">' +
+            '<div class="code-block-header">' +
+              '<span class="code-lang-badge"><span class="code-lang-dot"></span>' + displayLang + '</span>' +
+              '<div class="code-header-btns">' +
+                (canPreview
+                  ? '<button type="button" class="btn-code-tool live-preview-btn" data-preview-code="' + id + '">▶ معاينة حية</button>'
+                  : '') +
+                '<button type="button" class="btn-code-tool" data-copy-code="' + id + '">📋 نسخ الكود</button>' +
+              '</div>' +
+            '</div>' +
+            '<pre class="code-pre"><code>' + highlighted + '</code></pre>' +
+          '</div>'
+        );
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        // Inline code
+        const inlineCodes = [];
+        out = out.replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = inlineCodes.length;
+          inlineCodes.push('<code class="inline-code">' + code + '</code>');
+          return '\u0000IC' + idx + '\u0000';
+        });
+        // Bold & italic
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+        // Links (safe http/https only)
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        // Restore inline code
+        out = out.replace(/\u0000IC(\d+)\u0000/g, (_, idx) => inlineCodes[Number(idx)] || '');
+        return out;
+      }
+
+      function renderMarkdown(mdText) {
+        if (!mdText) return '';
+        const text = String(mdText).replace(/\r\n/g, '\n');
+        // Extract fenced code blocks first
+        const blocks = [];
+        const withPlaceholders = text.replace(/```([^\n]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+          const idx = blocks.length;
+          blocks.push(renderCodeBlock(code.replace(/\n$/, ''), lang.trim().split(/\s+/)[0] || ''));
+          return '\n\u0000CODEBLOCK' + idx + '\u0000\n';
+        });
+
+        // Also handle unclosed code block while streaming
+        let finalSource = withPlaceholders;
+        const openFenceIdx = finalSource.indexOf('```');
+        if (openFenceIdx !== -1) {
+          const before = finalSource.slice(0, openFenceIdx);
+          const rest = finalSource.slice(openFenceIdx + 3);
+          const nl = rest.indexOf('\n');
+          const lang = nl !== -1 ? rest.slice(0, nl).trim() : '';
+          const partialCode = nl !== -1 ? rest.slice(nl + 1) : rest;
+          finalSource = before + '\n' + renderCodeBlock(partialCode, lang);
+        }
+
+        const lines = finalSource.split('\n');
+        let html = '';
+        let inUl = false;
+        let inOl = false;
+        let i = 0;
+
+        function closeLists() {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inOl) { html += '</ol>'; inOl = false; }
+        }
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          // Code block placeholder
+          const cbMatch = trimmed.match(/^\u0000CODEBLOCK(\d+)\u0000$/);
+          if (cbMatch) {
+            closeLists();
+            html += blocks[Number(cbMatch[1])] || '';
+            i++;
+            continue;
+          }
+
+          // Raw rendered code block line (from unclosed fence)
+          if (trimmed.startsWith('<div class="code-block-wrapper">')) {
+            closeLists();
+            html += line;
+            i++;
+            continue;
+          }
+
+          if (!trimmed) {
+            closeLists();
+            i++;
+            continue;
+          }
+
+          // Markdown Table detection
+          if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+            closeLists();
+            const parseRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+            const headers = parseRow(trimmed);
+            i += 2;
+            let rowsHtml = '';
+            while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {
+              const cols = parseRow(lines[i]);
+              rowsHtml += '<tr>' + cols.map((c) => '<td>' + formatInlineMarkdown(c) + '</td>').join('') + '</tr>';
+              i++;
+            }
+            html += '<div class="table-wrap"><table><thead><tr>' + headers.map((h) => '<th>' + formatInlineMarkdown(h) + '</th>').join('') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+            continue;
+          }
+
+          // Headings
+          const hMatch = trimmed.match(/^(#{1,3})\s+(.*)$/);
+          if (hMatch) {
+            closeLists();
+            const lvl = hMatch[1].length;
+            html += '<h' + lvl + '>' + formatInlineMarkdown(hMatch[2]) + '</h' + lvl + '>';
+            i++;
+            continue;
+          }
+
+          // Blockquote
+          if (trimmed.startsWith('> ')) {
+            closeLists();
+            html += '<blockquote>' + formatInlineMarkdown(trimmed.slice(2)) + '</blockquote>';
+            i++;
+            continue;
+          }
+
+          // Horizontal Rule
+          if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+            closeLists();
+            html += '<hr style="border:none;border-top:1px solid rgba(0,229,255,0.2);margin:12px 0;" />';
+            i++;
+            continue;
+          }
+
+          // Unordered List
+          const ulMatch = trimmed.match(/^[-*•]\s+(.*)$/);
+          if (ulMatch) {
+            if (inOl) { html += '</ol>'; inOl = false; }
+            if (!inUl) { html += '<ul>'; inUl = true; }
+            html += '<li>' + formatInlineMarkdown(ulMatch[1]) + '</li>';
+            i++;
+            continue;
+          }
+
+          // Ordered List
+          const olMatch = trimmed.match(/^\d+[.)]\s+(.*)$/);
+          if (olMatch) {
+            if (inUl) { html += '</ul>'; inUl = false; }
+            if (!inOl) { html += '<ol>'; inOl = true; }
+            html += '<li>' + formatInlineMarkdown(olMatch[1]) + '</li>';
+            i++;
+            continue;
+          }
+
+          closeLists();
+          html += '<p>' + formatInlineMarkdown(trimmed) + '</p>';
+          i++;
+        }
+
+        closeLists();
+        return html;
+      }
+
+      /* =====================================================================
+         8. SIDEBAR, CREDITS, SOUND & USER UI SYNC
+      ===================================================================== */
+      function isMobileView() {
+        return window.innerWidth <= 900;
+      }
+
+      function applySidebarState(open) {
+        if (isMobileView()) {
+          dom.sidebar.classList.toggle('collapsed', !open);
+          dom.sidebarBackdrop.classList.toggle('open', open);
+        } else {
+          state.sidebarOpenDesktop = open;
+          SafeStorage.set('altox_sidebar_desktop', open ? '1' : '0');
+          dom.sidebar.classList.toggle('collapsed', !open);
+          dom.sidebarBackdrop.classList.remove('open');
+        }
+      }
+
+      function updateCreditsUI(bump = false) {
+        SafeStorage.set('altox_credits', String(state.credits));
+        SafeStorage.set('altox_vip', state.vipUnlimited ? '1' : '0');
+
+        const label = state.vipUnlimited ? '∞ VIP' : String(state.credits);
+        dom.creditCountLabel.textContent = label;
+        dom.creditBadgeBtn.classList.toggle('vip-mode', state.vipUnlimited);
+
+        dom.modalCreditBalance.textContent = state.vipUnlimited ? '∞ VIP' : label;
+        dom.modalCreditBalance.classList.toggle('vip-text', state.vipUnlimited);
+
+        if (bump) {
+          dom.creditBadgeBtn.classList.remove('pulse-bump');
+          void dom.creditBadgeBtn.offsetWidth;
+          dom.creditBadgeBtn.classList.add('pulse-bump');
+        }
+
+        // Daily button status
+        const today = getTodayKey();
+        if (state.lastDailyClaim === today) {
+          dom.claimDailyBtn.textContent = 'تم الاستلام ✓';
+          dom.claimDailyBtn.classList.add('claimed');
+          dom.claimDailyBtn.disabled = true;
+        } else {
+          dom.claimDailyBtn.textContent = 'استلام +100';
+          dom.claimDailyBtn.classList.remove('claimed');
+          dom.claimDailyBtn.disabled = false;
+        }
+      }
+
+      function updateSoundUI() {
+        dom.soundToggleBtn.classList.toggle('active-sound', state.soundEnabled);
+        dom.soundToggleBtn.classList.toggle('muted-sound', !state.soundEnabled);
+        dom.soundIconOn.style.display = state.soundEnabled ? '' : 'none';
+        dom.soundIconOff.style.display = state.soundEnabled ? 'none' : '';
+        dom.soundToggleBtn.title = state.soundEnabled ? 'المؤثرات الصوتية: مفعّلة' : 'المؤثرات الصوتية: صامتة';
+      }
+
+      function updateUserProfileUI() {
+        if (state.userName) {
+          dom.sidebarLoginTitle.textContent = 'مرحباً، ' + state.userName;
+          dom.sidebarLoginSub.textContent = state.welcomeClaimed ? 'تم استلام هدية الترحيب ✓' : 'اضغط لاستلام هديتك';
+          dom.sidebarLoginBadge.textContent = '✓';
+        } else {
+          dom.sidebarLoginTitle.textContent = 'تسجيل الدخول';
+          dom.sidebarLoginSub.textContent = 'هدية ترحيبية خاصة بك';
+          dom.sidebarLoginBadge.textContent = '+1000';
+        }
+      }
+
+      function updateModeUI() {
+        const cfg = MODE_CONFIG[state.activeMode] || MODE_CONFIG.chat;
+        SafeStorage.set('altox_mode', state.activeMode);
+        dom.modePillsBar.querySelectorAll('.mode-pill').forEach((btn) => {
+          const active = btn.dataset.mode === state.activeMode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        const modelLabel = state.activeMode === 'image'
+          ? 'Flux Real Image + Groq Translator'
+          : (state.models[state.activeMode] || DEFAULT_MODELS[state.activeMode]);
+        dom.activeModeSummary.textContent = 'الوضع الحالي: ' + cfg.label + ' • ' + modelLabel + ' (' + cfg.cost + ' رصيد)';
+
+        const placeholders = {
+          chat: 'اكتب سؤالك أو رسالتك بالعربية...',
+          code: 'اطلب كوداً برمجياً أو صفحة HTML حية أو شرحاً تقنياً...',
+          write: 'اطلب كتابة قصة، مقال، إعلان تسويقي، أو قصيدة...',
+          image: 'صف الصورة التي تريد توليدها بالعربية (مثال: مدينة مستقبلية مضيئة ليلاً)...',
+          vision: 'ارفع صورة من الزر المجاور واكتب سؤالك حولها...'
+        };
+        dom.promptInput.placeholder = placeholders[state.activeMode] || placeholders.chat;
+      }
+
+      /* =====================================================================
+         9. CHAT MANAGEMENT (History, Search, Delete, Export TXT/JSON)
+      ===================================================================== */
+      function saveChats() {
+        SafeStorage.setJSON('altox_chats_v1', state.chats);
+        if (state.activeChatId) {
+          SafeStorage.set('altox_active_chat_v1', state.activeChatId);
+        } else {
+          SafeStorage.remove('altox_active_chat_v1');
+        }
+      }
+
+      function getActiveChat() {
+        return state.chats.find((c) => c.id === state.activeChatId) || null;
+      }
+
+      function createNewChat(activate = true) {
+        stopSpeaking();
+        const chat = {
+          id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: 'محادثة جديدة',
+          mode: state.activeMode,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          messages: []
+        };
+        state.chats.unshift(chat);
+        if (activate) {
+          state.activeChatId = chat.id;
+        }
+        saveChats();
+        renderChatList();
+        renderMessages();
+        return chat;
+      }
+
+      function ensureActiveChat() {
+        let chat = getActiveChat();
+        if (!chat) {
+          chat = createNewChat(true);
+        }
+        return chat;
+      }
+
+      function deleteChat(chatId) {
+        SoundFX.tap();
+        state.chats = state.chats.filter((c) => c.id !== chatId);
+        if (state.activeChatId === chatId) {
+          state.activeChatId = state.chats.length ? state.chats[0].id : null;
+        }
+        saveChats();
+        renderChatList();
+        renderMessages();
+        showToast('تم حذف المحادثة', 'info');
+      }
+
+      function renderChatList() {
+        const query = (dom.chatSearchInput.value || '').trim().toLowerCase();
+        const filtered = state.chats.filter((chat) => {
+          if (!query) return true;
+          if ((chat.title || '').toLowerCase().includes(query)) return true;
+          return (chat.messages || []).some((m) => (m.text || '').toLowerCase().includes(query));
+        });
+
+        if (!filtered.length) {
+          dom.chatList.innerHTML = '<div class="chat-list-empty">' + (query ? 'لا توجد نتائج مطابقة للبحث' : 'لا توجد محادثات محفوظة بعد') + '</div>';
+          return;
+        }
+
+        dom.chatList.innerHTML = filtered.map((chat) => {
+          const isActive = chat.id === state.activeChatId;
+          const modeObj = MODE_CONFIG[chat.mode] || MODE_CONFIG.chat;
+          return (
+            '<div class="chat-item' + (isActive ? ' active' : '') + '" role="listitem">' +
+              '<button type="button" class="chat-item-select" data-select-chat="' + escapeHtml(chat.id) + '">' +
+                '<span class="chat-item-title">' + escapeHtml(chat.title || 'محادثة جديدة') + '</span>' +
+                '<span class="chat-item-meta">' +
+                  '<span class="chat-item-mode-dot"></span>' +
+                  '<span>' + escapeHtml(modeObj.shortLabel) + '</span>' +
+                  '<span>•</span>' +
+                  '<span>' + formatTime(chat.updatedAt || chat.createdAt) + '</span>' +
+                '</span>' +
+              '</button>' +
+              '<button type="button" class="btn-delete-chat" data-delete-chat="' + escapeHtml(chat.id) + '" title="حذف المحادثة" aria-label="حذف المحادثة">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function exportActiveChat(format) {
+        const chat = getActiveChat();
+        if (!chat || !chat.messages.length) {
+          SoundFX.error();
+          showToast('لا توجد رسائل في المحادثة الحالية لتصديرها', 'error');
+          return;
+        }
+        SoundFX.success();
+        const safeName = 'ALTOX-Chat-' + new Date().toISOString().slice(0, 10);
+
+        if (format === 'json') {
+          const payload = {
+            platform: 'ALTOX AI',
+            signature: 'Produced by ALTOX',
+            exportedAt: new Date().toISOString(),
+            user: state.userName || 'ضيف',
+            chat: {
+              id: chat.id,
+              title: chat.title,
+              mode: chat.mode,
+              messages: chat.messages.map((m) => ({
+                role: m.role,
+                mode: m.mode,
+                text: m.text,
+                translatedPrompt: m.translatedPrompt || null,
+                generatedImageUrl: m.generatedImageUrl || null,
+                timestamp: m.timestamp
+              }))
+            }
+          };
+          downloadBlob(JSON.stringify(payload, null, 2), safeName + '.json', 'application/json;charset=utf-8');
+          showToast('تم تصدير المحادثة بصيغة JSON بنجاح', 'success');
+        } else {
+          const lines = [
+            '========================================',
+            'ALTOX AI — Produced by ALTOX',
+            'عنوان المحادثة: ' + chat.title,
+            'تاريخ التصدير: ' + new Date().toLocaleString('ar-EG'),
+            '========================================',
+            ''
+          ];
+          chat.messages.forEach((m, idx) => {
+            const sender = m.role === 'user' ? 'المستخدم' : ('ALTOX AI (' + (MODE_CONFIG[m.mode]?.label || 'ذكاء') + ')');
+            lines.push('[' + (idx + 1) + '] ' + sender + ' — ' + formatTime(m.timestamp));
+            if (m.generatedImageUrl) {
+              lines.push('رابط الصورة المولدة: ' + m.generatedImageUrl);
+            }
+            lines.push(m.text || '');
+            lines.push('----------------------------------------');
+          });
+          // UTF-8 BOM for crisp Arabic in Notepad/Windows
+          downloadBlob('\uFEFF' + lines.join('\n'), safeName + '.txt', 'text/plain;charset=utf-8');
+          showToast('تم تصدير المحادثة بصيغة TXT بنجاح', 'success');
+        }
+      }
+
+      /* =====================================================================
+         10. MESSAGE RENDERING & QUICK STARTERS
+      ===================================================================== */
+      function getQuickPrompts() {
+        const map = {
+          chat: [
+            { tag: '💬 محادثة عامة', text: 'اشرح لي الحوسبة الكمومية بأسلوب مبسط مع أمثلة عملية.' },
+            { tag: '🚀 إنتاجية', text: 'صمم لي خطة أسبوعية احترافية لتعلم البرمجة والذكاء الاصطناعي.' },
+            { tag: '💡 أفكار مشاريع', text: 'أعطني 5 أفكار مشاريع تقنية ناشئة ومبتكرة لعام 2026.' },
+            { tag: '📊 مقارنة', text: 'قارن بين React و Vue و Svelte في جدول واضح.' }
+          ],
+          code: [
+            { tag: '▶ HTML معاينة حية', text: 'اصنع لي لعبة تفاعلية كاملة في ملف HTML واحد بتصميم نيون مستقبلي مع زر إعادة اللعب.' },
+            { tag: '🎨 واجهة تفاعلية', text: 'اكتب كود HTML/CSS/JS لآلة حاسبة علمية عصرية بتدرجات لونية جذابة.' },
+            { tag: '🐍 Python', text: 'اكتب سكريبت بايثون احترافي لتحليل كلمات المرور وتقييم قوتها.' },
+            { tag: '⚡ JavaScript', text: 'اشرح لي Promises و async/await في جافاسكربت مع أمثلة كود عملية.' }
+          ],
+          write: [
+            { tag: '✍️ قصة قصيرة', text: 'اكتب قصة خيال علمي مشوقة عن مدينة عربية ذكية في عام 2090.' },
+            { tag: '📢 تسويق', text: 'اكتب نصاً إعلانياً قوياً ومقنعاً لإطلاق تطبيق ذكاء اصطناعي جديد.' },
+            { tag: '📜 شعر عربي', text: 'اكتب قصيدة عربية فصيحة عن الطموح وصناعة المستقبل.' },
+            { tag: '🎬 سيناريو', text: 'اكتب مشهداً درامياً قصيراً مشوقاً يدور في محطة فضاء.' }
+          ],
+          image: [
+            { tag: '🎨 Flux صور واقعية', text: 'مدينة مستقبلية عربية تطفو فوق السحاب بأضواء سيان وبنفسجي سينمائية فائقة الدقة' },
+            { tag: '🌌 خيال علمي', text: 'رائد فضاء عربي يقف على كوكب كريستالي ينظر إلى مجرة متوهجة' },
+            { tag: '🦅 فن رقمي', text: 'صقر عربي ميكانيكي مستقبلي بأجنحة مضيئة باللون الأزرق والذهبي' },
+            { tag: '🏛️ معماري', text: 'مكتبة مستقبلية عملاقة بتصميم زجاجي وإضاءة ليلية ساحرة' }
+          ],
+          vision: [
+            { tag: '👁️ تحليل صورة', text: 'حلل هذه الصورة بالتفصيل واستخرج أبرز العناصر والألوان الموجودة فيها.' },
+            { tag: '📄 استخراج نصوص', text: 'اقرأ النصوص الموجودة في هذه الصورة ولخص محتواها بالعربية.' },
+            { tag: '💻 تحليل كود / واجهة', text: 'افحص تصميم الواجهة في هذه الصورة واقترح تحسينات احترافية لها.' },
+            { tag: '🔍 شرح علمي', text: 'اشرح لي ما تحتويه هذه الصورة بأسلوب علمي دقيق ومبسط.' }
+          ]
+        };
+        return map[state.activeMode] || map.chat;
+      }
+
+      function renderMessages() {
+        codeRegistry.clear();
+        codeBlockSeq = 0;
+        const chat = getActiveChat();
+
+        if (!chat || !chat.messages.length) {
+          const greetingName = state.userName ? (' يا ' + escapeHtml(state.userName)) : '';
+          const prompts = getQuickPrompts();
+          dom.chatContainer.innerHTML =
+            '<div class="welcome-hero">' +
+              '<div class="welcome-emblem" aria-hidden="true">' +
+                '<svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="#ffffff"/><circle cx="12" cy="12" r="2.8" fill="#090d16"/></svg>' +
+              '</div>' +
+              '<div class="welcome-produced-pill">Produced by ALTOX</div>' +
+              '<h1 class="welcome-title">مرحباً بك' + greetingName + ' في <span>ALTOX AI</span></h1>' +
+              '<p class="welcome-subtitle">منصتك العربية فائقة السرعة للمحادثة، البرمجة الاحترافية، الكتابة الإبداعية، توليد الصور بـ Flux، وتحليل الصور بالذكاء الاصطناعي.</p>' +
+              '<div class="quick-prompts-grid">' +
+                prompts.map((p) => (
+                  '<button type="button" class="quick-prompt-card" data-quick-prompt="' + escapeHtml(p.text) + '">' +
+                    '<span class="qp-tag">' + escapeHtml(p.tag) + '</span>' +
+                    '<span class="qp-text">' + escapeHtml(p.text) + '</span>' +
+                  '</button>'
+                )).join('') +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        dom.chatContainer.innerHTML = chat.messages.map((msg) => renderMessageHTML(msg)).join('');
+        scrollToBottom(false);
+      }
+
+      function renderMessageHTML(msg) {
+        const isUser = msg.role === 'user';
+        const avatarText = isUser ? (state.userName ? state.userName.slice(0, 1) : 'أنت') : '✦';
+        const modeLabel = MODE_CONFIG[msg.mode]?.label || 'ALTOX AI';
+
+        let bodyHtml = '';
+        if (isUser) {
+          if (msg.imageDataUrl) {
+            bodyHtml += '<img class="user-uploaded-img" src="' + escapeHtml(msg.imageDataUrl) + '" alt="صورة مرفوعة للتحليل" />';
+          }
+          bodyHtml += '<div class="msg-text-content">' + formatInlineMarkdown(msg.text || '').replace(/\n/g, '<br/>') + '</div>';
+        } else {
+          if (msg.isError) {
+            bodyHtml = '<div class="msg-text-content">' + formatInlineMarkdown(msg.text || '') + '</div>';
+            if (msg.needsApiKey) {
+              bodyHtml += '<div style="margin-top:10px;"><button type="button" class="btn-download-img" data-open-settings="1">⚙️ فتح الإعدادات وإدخال مفتاح Groq</button></div>';
+            }
+          } else if (msg.mode === 'image' && msg.generatedImageUrl) {
+            const imgId = 'img_' + escapeHtml(msg.id);
+            bodyHtml += '<div class="msg-text-content"><p>' + escapeHtml(msg.text || 'تم توليد الصورة بنجاح بنموذج Flux:') + '</p></div>';
+            bodyHtml +=
+              '<div class="generated-image-card">' +
+                '<div class="generated-image-stage" id="stage_' + imgId + '">' +
+                  '<div class="img-loading-box" data-img-loader="1"><div class="spinner-ring"></div><span>جاري رسم الصورة بدقة عالية عبر Flux...</span></div>' +
+                  '<img src="' + escapeHtml(msg.generatedImageUrl) + '" alt="صورة مولدة بواسطة ALTOX AI Flux" data-gen-img="1" style="display:none;" />' +
+                '</div>' +
+                '<div class="generated-image-footer">' +
+                  '<span class="img-prompt-en" title="' + escapeHtml(msg.translatedPrompt || '') + '">EN: ' + escapeHtml(msg.translatedPrompt || '') + '</span>' +
+                  '<div class="img-action-btns">' +
+                    '<button type="button" class="btn-secondary-sm" data-retry-img="' + escapeHtml(msg.generatedImageUrl) + '">🔄 إعادة التحميل</button>' +
+                    '<button type="button" class="btn-download-img" data-download-img="' + escapeHtml(msg.generatedImageUrl) + '">⬇ تحميل الصورة</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          } else {
+            bodyHtml = '<div class="msg-text-content">' + renderMarkdown(msg.text || '') + '</div>';
+          }
+        }
+
+        const ttsBtn = (!isUser && !msg.isError && msg.text)
+          ? '<button type="button" class="btn-msg-action' + (state.activeSpeechMsgId === msg.id ? ' speaking' : '') + '" data-speak-msg="' + escapeHtml(msg.id) + '">' +
+              (state.activeSpeechMsgId === msg.id ? '⏹ إيقاف' : '🔊 استماع') +
+            '</button>'
+          : '';
+
+        return (
+          '<div class="msg-row ' + (isUser ? 'user' : 'assistant') + '" data-msg-id="' + escapeHtml(msg.id) + '">' +
+            '<div class="msg-avatar" aria-hidden="true">' + escapeHtml(avatarText) + '</div>' +
+            '<div class="msg-bubble' + (msg.isError ? ' error-bubble' : '') + '">' +
+              (!isUser
+                ? '<div class="msg-header-bar">' +
+                    '<span class="msg-role-label"><span>ALTOX AI</span> • <span>' + escapeHtml(modeLabel) + '</span></span>' +
+                    '<div class="msg-actions-inline">' + ttsBtn + '</div>' +
+                  '</div>'
+                : '') +
+              bodyHtml +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function scrollToBottom(smooth = true) {
+        try {
+          dom.chatViewport.scrollTo({
+            top: dom.chatViewport.scrollHeight,
+            behavior: smooth ? 'smooth' : 'auto'
+          });
+        } catch (err) {
+          dom.chatViewport.scrollTop = dom.chatViewport.scrollHeight;
+        }
+      }
+
+      /* =====================================================================
+         11. TEXT-TO-SPEECH (Speaker "Listen" Button on AI Replies)
+      ===================================================================== */
+      function stopSpeaking() {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {
+          // Ignore
+        }
+        if (state.activeSpeechMsgId) {
+          state.activeSpeechMsgId = null;
+          document.querySelectorAll('[data-speak-msg]').forEach((btn) => {
+            btn.classList.remove('speaking');
+            btn.textContent = '🔊 استماع';
+          });
+        }
+      }
+
+      function cleanTextForSpeech(rawText) {
+        if (!rawText) return '';
+        // Replace fenced code blocks with a brief Arabic note
+        let cleaned = rawText.replace(/```[\s\S]*?```/g, ' . يحتوي الرد على مقطع برمجي يمكنك نسخه أو معاينته. . ');
+        cleaned = cleaned
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/[*_~#>]/g, ' ')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return cleaned;
+      }
+
+      function toggleSpeakMessage(msgId) {
+        if (!('speechSynthesis' in window)) {
+          SoundFX.error();
+          showToast('متصفحك لا يدعم ميزة القراءة الصوتية (TTS)', 'error');
+          return;
+        }
+
+        if (state.activeSpeechMsgId === msgId) {
+          SoundFX.tap();
+          stopSpeaking();
+          return;
+        }
+
+        const chat = getActiveChat();
+        const msg = chat && chat.messages.find((m) => m.id === msgId);
+        if (!msg || !msg.text) return;
+
+        stopSpeaking();
+        const speechText = cleanTextForSpeech(msg.text);
+        if (!speechText) return;
+
+        try {
+          const utter = new SpeechSynthesisUtterance(speechText);
+          utter.lang = 'ar-SA';
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const arVoice = voices.find((v) => /^ar/i.test(v.lang)) || null;
+          if (arVoice) utter.voice = arVoice;
+
+          state.activeSpeechMsgId = msgId;
+          const btn = document.querySelector('[data-speak-msg="' + msgId + '"]');
+          if (btn) {
+            btn.classList.add('speaking');
+            btn.textContent = '⏹ إيقاف';
+          }
+
+          utter.onend = () => {
+            if (state.activeSpeechMsgId === msgId) stopSpeaking();
+          };
+          utter.onerror = () => {
+            if (state.activeSpeechMsgId === msgId) stopSpeaking();
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          stopSpeaking();
+          showToast('تعذر تشغيل القراءة الصوتية', 'error');
+        }
+      }
+
+      /* =====================================================================
+         12. VOICE INPUT (Web Speech API Arabic Dictation)
+      ===================================================================== */
+      const VoiceInput = (() => {
+        let recognition = null;
+        let listening = false;
+        let baseInput = '';
+
+        function setRecordingUI(on) {
+          listening = on;
+          dom.voiceInputBtn.classList.toggle('recording', on);
+          dom.voiceInputBtn.title = on ? 'جاري الاستماع... اضغط للإيقاف' : 'الإدخال الصوتي بالعربية';
+        }
+
+        return {
+          toggle() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+              SoundFX.error();
+              showToast('الإدخال الصوتي غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.', 'error');
+              return;
+            }
+
+            if (listening && recognition) {
+              try { recognition.stop(); } catch (e) {}
+              setRecordingUI(false);
+              return;
+            }
+
+            try {
+              recognition = new SpeechRec();
+              recognition.lang = 'ar-SA';
+              recognition.interimResults = true;
+              recognition.continuous = false;
+              recognition.maxAlternatives = 1;
+              baseInput = dom.promptInput.value ? dom.promptInput.value.trim() + ' ' : '';
+
+              recognition.onstart = () => {
+                setRecordingUI(true);
+                SoundFX.tap();
+                showToast('🎙️ تحدث الآن باللغة العربية...', 'info');
+              };
+
+              recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                  transcript += event.results[i][0].transcript;
+                }
+                dom.promptInput.value = (baseInput + transcript).trim();
+                autoResizeTextarea();
+              };
+
+              recognition.onerror = (event) => {
+                setRecordingUI(false);
+                if (event.error !== 'aborted' && event.error !== 'no-speech') {
+                  SoundFX.error();
+                  showToast('تعذر التقاط الصوت: ' + event.error, 'error');
+                }
+              };
+
+              recognition.onend = () => {
+                setRecordingUI(false);
+              };
+
+              recognition.start();
+            } catch (err) {
+              setRecordingUI(false);
+              SoundFX.error();
+              showToast('تعذر تشغيل الميكروفون', 'error');
+            }
+          }
+        };
+      })();
+
+      /* =====================================================================
+         13. IMAGE UPLOAD FOR VISION ANALYSIS (Client-side gentle compression)
+      ===================================================================== */
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          SoundFX.error();
+          showToast('يرجى اختيار ملف صورة صالح (PNG / JPG / WEBP)', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1024;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL('image/jpeg', 0.84);
+            state.attachedImage = { dataUrl: compressed, name: file.name || 'صورة.jpg' };
+            dom.visionThumbImg.src = compressed;
+            dom.visionFileName.textContent = state.attachedImage.name;
+            dom.visionPreviewBar.classList.add('visible');
+            if (state.activeMode !== 'vision') {
+              state.activeMode = 'vision';
+              updateModeUI();
+            }
+            SoundFX.success();
+            showToast('تم إرفاق الصورة وتفعيل وضع تحليل الصور', 'success');
+          };
+          img.onerror = () => {
+            state.attachedImage = { dataUrl: reader.result, name: file.name || 'صورة' };
+            dom.visionThumbImg.src = reader.result;
+            dom.visionFileName.textContent = state.attachedImage.name;
+            dom.visionPreviewBar.classList.add('visible');
+            state.activeMode = 'vision';
+            updateModeUI();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearAttachedImage() {
+        state.attachedImage = null;
+        dom.visionFileInput.value = '';
+        dom.visionPreviewBar.classList.remove('visible');
+        dom.visionThumbImg.src = '';
+      }
+
+      /* =====================================================================
+         14. GROQ API ENGINE + REAL FLUX IMAGE GENERATION
+      ===================================================================== */
+      async function callGroqStream({ model, messages, temperature = 0.7, onToken, signal }) {
+        const res = await fetch(GROQ_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + state.apiKey.trim()
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature,
+            stream: true
+          }),
+          signal
+        });
+
+        if (!res.ok) {
+          let errDetail = 'HTTP ' + res.status;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) {
+              errDetail = errJson.error.message;
+            }
+          } catch (e) {}
+          throw new Error(errDetail);
+        }
+
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          const full = data?.choices?.[0]?.message?.content || '';
+          onToken(full);
+          return full;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        let fullText = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || !line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (payload === '[DONE]') continue;
+            try {
+              const json = JSON.parse(payload);
+              const delta = json?.choices?.[0]?.delta?.content;
+              if (delta) {
+                fullText += delta;
+                onToken(fullText);
+              }
+            } catch (e) {
+              // Ignore malformed partial SSE chunk
+            }
+          }
+        }
+        return fullText;
+      }
+
+      async function translateArabicToFluxPrompt(arabicPrompt, signal) {
+        const res = await fetch(GROQ_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + state.apiKey.trim()
+          },
+          body: JSON.stringify({
+            model: state.models.chat || DEFAULT_MODELS.chat,
+            messages: [
+              {
+                role: 'system',
+                content: 'You are an expert AI art prompt engineer for Flux image generation. Translate the user Arabic image description into a vivid, richly detailed English visual prompt (lighting, composition, ultra high quality, sharp details). Output ONLY the English prompt text with no quotes or explanation.'
+              },
+              {
+                role: 'user',
+                content: arabicPrompt
+              }
+            ],
+            temperature: 0.6,
+            max_tokens: 180
+          }),
+          signal
+        });
+
+        if (!res.ok) {
+          let errDetail = 'HTTP ' + res.status;
+          try {
+            const errJson = await res.json();
+            if (errJson?.error?.message) errDetail = errJson.error.message;
+          } catch (e) {}
+          throw new Error(errDetail);
+        }
+
+        const data = await res.json();
+        const translated = (data?.choices?.[0]?.message?.content || '').trim().replace(/^["']|["']$/g, '');
+        if (!translated) {
+          throw new Error('لم يتمكن النموذج من ترجمة وصف الصورة.');
+        }
+        return translated;
+      }
+
+      function buildFluxUrl(englishPrompt) {
+        const seed = Math.floor(Math.random() * 9999999);
+        const encoded = encodeURIComponent(englishPrompt);
+        return 'https://image.pollinations.ai/prompt/' + encoded + '?width=1024&height=1024&nologo=true&model=flux&seed=' + seed;
+      }
+
+      function deductCredits(cost) {
+        if (state.vipUnlimited) return true;
+        if (state.credits < cost) return false;
+        state.credits -= cost;
+        updateCreditsUI(true);
+        return true;
+      }
+
+      function refundCredits(cost) {
+        if (state.vipUnlimited) return;
+        state.credits += cost;
+        updateCreditsUI(true);
+      }
+
+      function setGeneratingUI(busy) {
+        state.isGenerating = busy;
+        dom.sendBtn.classList.toggle('stop-mode', busy);
+        dom.sendIconDefault.style.display = busy ? 'none' : '';
+        dom.sendIconStop.style.display = busy ? '' : 'none';
+        dom.sendBtn.title = busy ? 'إيقاف التوليد' : 'إرسال';
+      }
+
+      async function handleSendMessage() {
+        if (state.isGenerating) {
+          if (state.abortController) {
+            state.abortController.abort();
+            state.abortController = null;
+          }
+          return;
+        }
+
+        const text = (dom.promptInput.value || '').trim();
+        const hasImage = Boolean(state.attachedImage);
+
+        if (!text && !hasImage) {
+          SoundFX.error();
+          showToast('اكتب رسالتك أولاً أو أرفق صورة', 'error');
+          dom.promptInput.focus();
+          return;
+        }
+
+        const mode = state.activeMode;
+        const cfg = MODE_CONFIG[mode];
+
+        // Vision mode requires an image
+        if (mode === 'vision' && !hasImage) {
+          SoundFX.error();
+          showToast('يرجى رفع صورة أولاً من زر الصور لتحليلها', 'error');
+          dom.visionFileInput.click();
+          return;
+        }
+
+        // Ensure chat exists
+        const chat = ensureActiveChat();
+
+        // Set chat title from first user prompt
+        if (chat.messages.length === 0) {
+          const titleSeed = text || ('تحليل صورة: ' + state.attachedImage.name);
+          chat.title = titleSeed.slice(0, 42) + (titleSeed.length > 42 ? '...' : '');
+        }
+        chat.mode = mode;
+
+        // Append user message immediately
+        const userMsg = {
+          id: 'm_' + Date.now() + '_u',
+          role: 'user',
+          mode,
+          text: text || 'حلل هذه الصورة بالتفصيل',
+          imageDataUrl: hasImage ? state.attachedImage.dataUrl : null,
+          timestamp: Date.now()
+        };
+        chat.messages.push(userMsg);
+        chat.updatedAt = Date.now();
+
+        // Clear composer
+        dom.promptInput.value = '';
+        autoResizeTextarea();
+        const sentImageSnapshot = state.attachedImage ? state.attachedImage.dataUrl : null;
+        if (hasImage) clearAttachedImage();
+
+        SoundFX.send();
+        saveChats();
+        renderChatList();
+        renderMessages();
+
+        // Check API Key before deducting credits
+        if (!state.apiKey || !state.apiKey.trim()) {
+          SoundFX.error();
+          chat.messages.push({
+            id: 'm_' + Date.now() + '_nokey',
+            role: 'assistant',
+            mode,
+            isError: true,
+            needsApiKey: true,
+            text: '⚠️ لم يتم إدخال مفتاح **Groq API** بعد.\n\nلتشغيل نماذج ALTOX AI الحقيقية، اضغط على أيقونة **الإعدادات ⚙️** في الأعلى، أدخل رمز PIN الخاص بالمطور، ثم أضف مفتاح Groq API واحفظ الإعدادات.',
+            timestamp: Date.now()
+          });
+          saveChats();
+          renderMessages();
+          return;
+        }
+
+        // Check & deduct credits
+        if (!deductCredits(cfg.cost)) {
+          SoundFX.error();
+          showToast('رصيدك غير كافٍ (' + cfg.cost + ' رصيد مطلوب). افتح نافذة الرصيد لشحن رصيدك مجاناً!', 'error');
+          openModal('creditsModal');
+          return;
+        }
+
+        // Create assistant placeholder message
+        const aiMsg = {
+          id: 'm_' + Date.now() + '_a',
+          role: 'assistant',
+          mode,
+          text: '',
+          generatedImageUrl: null,
+          translatedPrompt: null,
+          timestamp: Date.now()
+        };
+        chat.messages.push(aiMsg);
+
+        state.abortController = new AbortController();
+        setGeneratingUI(true);
+
+        // Render live typing placeholder
+        const aiRow = document.createElement('div');
+        aiRow.className = 'msg-row assistant';
+        aiRow.dataset.msgId = aiMsg.id;
+        aiRow.innerHTML =
+          '<div class="msg-avatar" aria-hidden="true">✦</div>' +
+          '<div class="msg-bubble">' +
+            '<div class="msg-header-bar">' +
+              '<span class="msg-role-label"><span>ALTOX AI</span> • <span>' + escapeHtml(cfg.label) + '</span></span>' +
+              '<div class="msg-actions-inline"></div>' +
+            '</div>' +
+            '<div class="msg-live-slot">' +
+              (mode === 'image'
+                ? '<div class="generated-image-card"><div class="generated-image-stage"><div class="img-loading-box"><div class="spinner-ring"></div><span>جاري ترجمة الوصف بالذكاء الاصطناعي وتوليد الصورة عبر Flux...</span></div></div></div>'
+                : '<div class="typing-dots"><span></span><span></span><span></span></div>') +
+            '</div>' +
+          '</div>';
+        dom.chatContainer.appendChild(aiRow);
+        scrollToBottom(true);
+
+        const liveSlot = aiRow.querySelector('.msg-live-slot');
+        let creditRefunded = false;
+
+        try {
+          if (mode === 'image') {
+            const englishPrompt = await translateArabicToFluxPrompt(userMsg.text, state.abortController.signal);
+            const fluxUrl = buildFluxUrl(englishPrompt);
+            aiMsg.translatedPrompt = englishPrompt;
+            aiMsg.generatedImageUrl = fluxUrl;
+            aiMsg.text = 'تمت ترجمة وصفك وتوليد الصورة بنجاح بنموذج Flux عالي الدقة:';
+            chat.updatedAt = Date.now();
+            saveChats();
+            renderMessages();
+            SoundFX.receive();
+          } else if (mode === 'vision') {
+            const visionModel = state.models.vision || DEFAULT_MODELS.vision;
+            const apiMessages = [
+              { role: 'system', content: cfg.systemPrompt },
+              {
+                role: 'user',
+                content: [
+                  { type: 'text', text: userMsg.text },
+                  { type: 'image_url', image_url: { url: sentImageSnapshot } }
+                ]
+              }
+            ];
+            let lastRender = 0;
+            const finalTxt = await callGroqStream({
+              model: visionModel,
+              messages: apiMessages,
+              temperature: 0.5,
+              signal: state.abortController.signal,
+              onToken(acc) {
+                aiMsg.text = acc;
+                const now = Date.now();
+                if (now - lastRender > 55) {
+                  liveSlot.innerHTML = '<div class="msg-text-content">' + renderMarkdown(acc) + '</div>';
+                  scrollToBottom(false);
+                  lastRender = now;
+                }
+              }
+            });
+            aiMsg.text = finalTxt || 'تم تحليل الصورة.';
+            chat.updatedAt = Date.now();
+            saveChats();
+            renderMessages();
+            SoundFX.receive();
+          } else {
+            // Chat / Code / Creative Writing
+            const selectedModel = state.models[mode] || DEFAULT_MODELS[mode];
+            const historySlice = chat.messages
+              .filter((m) => m.id !== aiMsg.id && !m.isError)
+              .slice(-12)
+              .map((m) => ({ role: m.role, content: m.text }));
+
+            const apiMessages = [{ role: 'system', content: cfg.systemPrompt }].concat(historySlice);
+            let lastRender = 0;
+
+            const finalTxt = await callGroqStream({
+              model: selectedModel,
+              messages: apiMessages,
+              temperature: mode === 'write' ? 0.85 : mode === 'code' ? 0.3 : 0.65,
+              signal: state.abortController.signal,
+              onToken(acc) {
+                aiMsg.text = acc;
+                const now = Date.now();
+                if (now - lastRender > 55) {
+                  liveSlot.innerHTML = '<div class="msg-text-content">' + renderMarkdown(acc) + '</div>';
+                  scrollToBottom(false);
+                  lastRender = now;
+                }
+              }
+            });
+
+            aiMsg.text = finalTxt || 'لم يتم استلام نص من النموذج.';
+            chat.updatedAt = Date.now();
+            saveChats();
+            renderMessages();
+            SoundFX.receive();
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            if (!aiMsg.text && mode !== 'image') {
+              aiMsg.text = '⏹ تم إيقاف التوليد بناءً على طلبك.';
+            }
+            saveChats();
+            renderMessages();
+          } else {
+            if (!creditRefunded) {
+              refundCredits(cfg.cost);
+              creditRefunded = true;
+            }
+            SoundFX.error();
+            const msgErr = err && err.message ? err.message : 'حدث خطأ غير متوقع في الاتصال';
+            aiMsg.isError = true;
+            aiMsg.text = '❌ تعذر إتمام الطلب من Groq API:\n`' + msgErr + '`\n\nتم إرجاع الرصيد (' + cfg.cost + ') إلى حسابك تلقائياً. تأكد من صحة مفتاح API واسم النموذج في الإعدادات.';
+            saveChats();
+            renderMessages();
+          }
+        } finally {
+          state.abortController = null;
+          setGeneratingUI(false);
+        }
+      }
+
+      /* =====================================================================
+         15. MODALS & PROTECTED SETTINGS PIN LOGIC
+      ===================================================================== */
+      function relockSettingsVault() {
+        state.settingsUnlocked = false;
+        dom.devPinInput.value = '';
+        dom.pinErrorMsg.classList.remove('show');
+        dom.vaultStatusBadge.className = 'vault-status locked';
+        dom.vaultStatusBadge.textContent = '🔒 محمي برمز PIN';
+        dom.pinLockPanel.classList.remove('hidden');
+        dom.apiKeyEditorPanel.classList.remove('unlocked');
+        dom.groqApiKeyInput.value = '';
+        dom.groqApiKeyInput.type = 'password';
+      }
+
+      function unlockSettingsVault() {
+        const entered = (dom.devPinInput.value || '').trim();
+        if (entered === DEVELOPER_PIN) {
+          state.settingsUnlocked = true;
+          dom.pinErrorMsg.classList.remove('show');
+          dom.vaultStatusBadge.className = 'vault-status unlocked';
+          dom.vaultStatusBadge.textContent = '🔓 مفتوح للمطور';
+          dom.pinLockPanel.classList.add('hidden');
+          dom.apiKeyEditorPanel.classList.add('unlocked');
+          dom.groqApiKeyInput.value = state.apiKey || '';
+          SoundFX.unlock();
+          showToast('تم فتح قفل مفتاح Groq API بنجاح', 'success');
+        } else {
+          state.settingsUnlocked = false;
+          dom.pinErrorMsg.classList.add('show');
+          SoundFX.error();
+        }
+      }
+
+      function openModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        if (modalId === 'settingsModal') {
+          // Always start locked when opened
+          relockSettingsVault();
+          dom.modelChatInput.value = state.models.chat || DEFAULT_MODELS.chat;
+          dom.modelCodeInput.value = state.models.code || DEFAULT_MODELS.code;
+          dom.modelWriteInput.value = state.models.write || DEFAULT_MODELS.write;
+          dom.modelVisionInput.value = state.models.vision || DEFAULT_MODELS.vision;
+        } else if (modalId === 'creditsModal') {
+          updateCreditsUI(false);
+        } else if (modalId === 'loginModal') {
+          dom.loginNameInput.value = state.userName || '';
+        }
+        el.classList.add('open');
+      }
+
+      function closeModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.remove('open');
+        if (modalId === 'settingsModal') {
+          // Automatically re-lock whenever Settings modal closes
+          relockSettingsVault();
+        } else if (modalId === 'livePreviewModal') {
+          dom.livePreviewIframe.srcdoc = '';
+        }
+      }
+
+      /* =====================================================================
+         16. CREDIT SYSTEM SOLUTIONS ("A Solution to Obtain")
+      ===================================================================== */
+      function claimDailyBonus() {
+        const today = getTodayKey();
+        if (state.lastDailyClaim === today) {
+          showToast('لقد استلمت هديتك اليومية بالفعل اليوم!', 'info');
+          return;
+        }
+        state.lastDailyClaim = today;
+        SafeStorage.set('altox_daily_date', today);
+        if (!state.vipUnlimited) {
+          state.credits += 100;
+        }
+        updateCreditsUI(true);
+        SoundFX.reward();
+        showToast('🎁 مبروك! تمت إضافة +100 رصيد هدية يومية', 'success');
+      }
+
+      function startEnergyBoost() {
+        if (state.energyTimerId) return;
+        SoundFX.tap();
+        let remaining = 10;
+        dom.energyBoostBtn.disabled = true;
+        dom.energyBoostBtn.textContent = 'جاري الشحن... 10ث';
+        dom.energyBarTrack.classList.add('active');
+        dom.energyBarFill.style.width = '0%';
+
+        state.energyTimerId = setInterval(() => {
+          remaining -= 1;
+          const pct = Math.round(((10 - remaining) / 10) * 100);
+          dom.energyBarFill.style.width = pct + '%';
+
+          if (remaining > 0) {
+            dom.energyBoostBtn.textContent = 'جاري الشحن... ' + remaining + 'ث';
+          } else {
+            clearInterval(state.energyTimerId);
+            state.energyTimerId = null;
+            dom.energyBarTrack.classList.remove('active');
+            dom.energyBarFill.style.width = '0%';
+            dom.energyBoostBtn.disabled = false;
+            dom.energyBoostBtn.textContent = 'شحن +50';
+            if (!state.vipUnlimited) {
+              state.credits += 50;
+            }
+            updateCreditsUI(true);
+            SoundFX.reward();
+            showToast('🔋 اكتمل شحن الطاقة! تمت إضافة +50 رصيد', 'success');
+          }
+        }, 1000);
+      }
+
+      async function claimShareBonus() {
+        const shareUrl = window.location.href || 'https://altox-ai.app';
+        const shareData = {
+          title: 'ALTOX AI — Produced by ALTOX',
+          text: 'جرّب منصة ALTOX AI العربية لتوليد الصور والبرمجة والمحادثة الذكية!',
+          url: shareUrl
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else {
+            await copyToClipboard(shareData.text + ' ' + shareUrl);
+          }
+        } catch (err) {
+          await copyToClipboard(shareData.text + ' ' + shareUrl);
+        }
+        if (!state.vipUnlimited) {
+          state.credits += 150;
+        }
+        updateCreditsUI(true);
+        SoundFX.reward();
+        showToast('🔗 تم نسخ/مشاركة رابط ALTOX AI وإضافة +150 رصيد!', 'success');
+      }
+
+      function redeemPromoCode() {
+        const code = (dom.promoCodeInput.value || '').trim().toUpperCase();
+        if (!code) {
+          SoundFX.error();
+          showToast('أدخل الكود الترويجي أولاً', 'error');
+          return;
+        }
+        if (code === PROMO_CODE) {
+          if (state.promoRedeemed) {
+            SoundFX.error();
+            showToast('تم استخدام الكود الترويجي ALTOX2026 مسبقاً', 'info');
+            return;
+          }
+          state.promoRedeemed = true;
+          SafeStorage.set('altox_promo_used', '1');
+          if (!state.vipUnlimited) {
+            state.credits += 300;
+          }
+          dom.promoCodeInput.value = '';
+          updateCreditsUI(true);
+          SoundFX.reward();
+          showToast('🎉 مبروك! تم تفعيل كود ALTOX2026 وإضافة +300 رصيد', 'success');
+        } else {
+          SoundFX.error();
+          showToast('كود الهدية غير صالح. جرّب ALTOX2026', 'error');
+        }
+      }
+
+      function redeemVipMasterCode() {
+        const code = (dom.vipCodeInput.value || '').trim();
+        if (code === VIP_MASTER_CODE) {
+          state.vipUnlimited = true;
+          dom.vipCodeInput.value = '';
+          updateCreditsUI(true);
+          SoundFX.vip();
+          showToast('👑 تم تفعيل عضوية المطور اللانهائية ∞ VIP بنجاح!', 'success');
+        } else {
+          SoundFX.error();
+          showToast('كود المطور الرئيسي غير صحيح', 'error');
+        }
+      }
+
+      /* =====================================================================
+         17. CELEBRATORY LOGIN GIFT (+1000 Credits + Beating Glowing Heart)
+      ===================================================================== */
+      function submitUserLogin() {
+        const name = (dom.loginNameInput.value || '').trim();
+        if (!name) {
+          SoundFX.error();
+          showToast('يرجى إدخال اسمك أولاً', 'error');
+          dom.loginNameInput.focus();
+          return;
+        }
+
+        state.userName = name;
+        SafeStorage.set('altox_user_name', name);
+
+        let awarded = false;
+        if (!state.welcomeClaimed) {
+          state.welcomeClaimed = true;
+          SafeStorage.set('altox_welcome_claimed', '1');
+          if (!state.vipUnlimited) {
+            state.credits += 1000;
+          }
+          awarded = true;
+        }
+
+        closeModal('loginModal');
+        updateUserProfileUI();
+        updateCreditsUI(true);
+        renderMessages();
+
+        // Display beating glowing heart with user's name inside
+        dom.heartUserName.textContent = name;
+        dom.heartUserName.style.fontSize = name.length > 14 ? '15px' : name.length > 9 ? '18px' : '21px';
+        dom.heartGiftSub.textContent = awarded
+          ? 'سعداء بانضمامك إلى ALTOX AI! تمت إضافة +1000 رصيد ترحيبي إلى حسابك.'
+          : 'أهلاً بعودتك! نورت منصة ALTOX AI مجدداً.';
+        dom.heartBonusBadge.textContent = awarded ? '+1000 رصيد ترحيبي 🎉' : 'عضو موثّق في ALTOX AI ✨';
+
+        openModal('heartGiftModal');
+        SoundFX.vip();
+      }
+
+      /* =====================================================================
+         18. LIVE PREVIEW SANDBOXED IFRAME MODAL
+      ===================================================================== */
+      function openLivePreview(rawHtml) {
+        state.livePreviewCode = rawHtml;
+        dom.livePreviewIframe.style.width = '100%';
+        dom.livePreviewModal.querySelectorAll('.btn-vp').forEach((b) => {
+          b.classList.toggle('active', b.dataset.vp === '100%');
+        });
+        openModal('livePreviewModal');
+        dom.livePreviewIframe.srcdoc = rawHtml;
+        SoundFX.success();
+      }
+
+      /* =====================================================================
+         19. EVENT LISTENERS & INITIALIZATION
+      ===================================================================== */
+      function autoResizeTextarea() {
+        dom.promptInput.style.height = 'auto';
+        dom.promptInput.style.height = Math.min(dom.promptInput.scrollHeight, 136) + 'px';
+      }
+
+      // Header & Sidebar controls
+      dom.sidebarToggleBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        const isCollapsed = dom.sidebar.classList.contains('collapsed');
+        applySidebarState(isCollapsed);
+      });
+
+      dom.sidebarCloseBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        applySidebarState(false);
+      });
+
+      dom.sidebarBackdrop.addEventListener('click', () => {
+        applySidebarState(false);
+      });
+
+      dom.newChatBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        createNewChat(true);
+        if (isMobileView()) applySidebarState(false);
+        dom.promptInput.focus();
+      });
+
+      dom.sidebarLoginBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        if (isMobileView()) applySidebarState(false);
+        openModal('loginModal');
+      });
+
+      dom.chatSearchInput.addEventListener('input', () => {
+        renderChatList();
+      });
+
+      dom.exportTxtBtn.addEventListener('click', () => exportActiveChat('txt'));
+      dom.exportJsonBtn.addEventListener('click', () => exportActiveChat('json'));
+
+      dom.chatList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-chat]');
+        if (delBtn) {
+          e.stopPropagation();
+          deleteChat(delBtn.dataset.deleteChat);
+          return;
+        }
+        const selBtn = e.target.closest('[data-select-chat]');
+        if (selBtn) {
+          SoundFX.tap();
+          state.activeChatId = selBtn.dataset.selectChat;
+          saveChats();
+          renderChatList();
+          renderMessages();
+          if (isMobileView()) applySidebarState(false);
+        }
+      });
+
+      // Header actions
+      dom.creditBadgeBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        openModal('creditsModal');
+      });
+
+      dom.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        SafeStorage.set('altox_sound', state.soundEnabled ? '1' : '0');
+        updateSoundUI();
+        if (state.soundEnabled) {
+          SoundFX.success();
+          showToast('🔊 تم تفعيل المؤثرات الصوتية', 'info');
+        } else {
+          showToast('🔇 تم كتم المؤثرات الصوتية', 'info');
+        }
+      });
+
+      dom.settingsBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        openModal('settingsModal');
+      });
+
+      // Mode pills
+      dom.modePillsBar.addEventListener('click', (e) => {
+        const pill = e.target.closest('.mode-pill');
+        if (!pill) return;
+        SoundFX.tap();
+        state.activeMode = pill.dataset.mode;
+        updateModeUI();
+        if (!getActiveChat() || !getActiveChat().messages.length) {
+          renderMessages();
+        }
+      });
+
+      // Composer controls
+      dom.uploadImageBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        dom.visionFileInput.click();
+      });
+
+      dom.visionFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleImageFile(file);
+      });
+
+      dom.removeVisionBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        clearAttachedImage();
+      });
+
+      dom.voiceInputBtn.addEventListener('click', () => {
+        VoiceInput.toggle();
+      });
+
+      dom.promptInput.addEventListener('input', autoResizeTextarea);
+      dom.promptInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleSendMessage();
+        }
+      });
+
+      // Allow pasting image directly from clipboard
+      dom.promptInput.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/')) {
+            const file = items[i].getAsFile();
+            if (file) handleImageFile(file);
+            break;
+          }
+        }
+      });
+
+      dom.sendBtn.addEventListener('click', () => {
+        handleSendMessage();
+      });
+
+      // Delegated image load/error handling for Flux images
+      dom.chatContainer.addEventListener('load', (e) => {
+        const img = e.target;
+        if (img && img.matches && img.matches('img[data-gen-img]')) {
+          img.style.display = 'block';
+          const loader = img.parentElement && img.parentElement.querySelector('[data-img-loader]');
+          if (loader) loader.remove();
+        }
+      }, true);
+
+      dom.chatContainer.addEventListener('error', (e) => {
+        const img = e.target;
+        if (img && img.matches && img.matches('img[data-gen-img]')) {
+          img.style.display = 'none';
+          const loader = img.parentElement && img.parentElement.querySelector('[data-img-loader]');
+          if (loader) {
+            loader.innerHTML = '<span style="color: var(--danger);">⚠️ تعذر تحميل الصورة من خادم Flux. اضغط "إعادة التحميل" للمحاولة مجدداً.</span>';
+          }
+        }
+      }, true);
+
+      // Delegated interactions inside Chat Container (Copy Code, Live Preview, TTS, Quick Prompts, Image Download)
+      dom.chatContainer.addEventListener('click', async (e) => {
+        const openSetBtn = e.target.closest('[data-open-settings]');
+        if (openSetBtn) {
+          SoundFX.tap();
+          openModal('settingsModal');
+          return;
+        }
+
+        const retryImgBtn = e.target.closest('[data-retry-img]');
+        if (retryImgBtn) {
+          SoundFX.tap();
+          const url = retryImgBtn.dataset.retryImg;
+          const card = retryImgBtn.closest('.generated-image-card');
+          const img = card && card.querySelector('img[data-gen-img]');
+          if (img) {
+            img.style.display = 'none';
+            img.src = url;
+            const stage = img.parentElement;
+            if (stage && !stage.querySelector('[data-img-loader]')) {
+              const ld = document.createElement('div');
+              ld.className = 'img-loading-box';
+              ld.setAttribute('data-img-loader', '1');
+              ld.innerHTML = '<div class="spinner-ring"></div><span>جاري إعادة تحميل الصورة عبر Flux...</span>';
+              stage.insertBefore(ld, img);
+            }
+          }
+          return;
+        }
+
+        const qp = e.target.closest('[data-quick-prompt]');
+        if (qp) {
+          SoundFX.tap();
+          dom.promptInput.value = qp.dataset.quickPrompt;
+          autoResizeTextarea();
+          dom.promptInput.focus();
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+          const raw = codeRegistry.get(copyBtn.dataset.copyCode) || '';
+          const ok = await copyToClipboard(raw);
+          if (ok) {
+            SoundFX.success();
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = '✓ تم النسخ';
+            setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+          } else {
+            SoundFX.error();
+            showToast('تعذر نسخ الكود', 'error');
+          }
+          return;
+        }
+
+        const previewBtn = e.target.closest('[data-preview-code]');
+        if (previewBtn) {
+          const raw = codeRegistry.get(previewBtn.dataset.previewCode) || '';
+          openLivePreview(raw);
+          return;
+        }
+
+        const speakBtn = e.target.closest('[data-speak-msg]');
+        if (speakBtn) {
+          toggleSpeakMessage(speakBtn.dataset.speakMsg);
+          return;
+        }
+
+        const dlBtn = e.target.closest('[data-download-img]');
+        if (dlBtn) {
+          const imgUrl = dlBtn.dataset.downloadImg;
+          SoundFX.tap();
+          const origText = dlBtn.textContent;
+          dlBtn.disabled = true;
+          dlBtn.textContent = 'جاري التحميل...';
+          try {
+            const res = await fetch(imgUrl);
+            if (!res.ok) throw new Error('fetch failed');
+            const blob = await res.blob();
+            downloadBlob(blob, 'ALTOX-Flux-' + Date.now() + '.jpg', blob.type || 'image/jpeg');
+            SoundFX.success();
+            showToast('⬇ تم تحميل الصورة بنجاح', 'success');
+          } catch (err) {
+            window.open(imgUrl, '_blank', 'noopener,noreferrer');
+            showToast('تم فتح الصورة في نافذة جديدة لحفظها', 'info');
+          } finally {
+            dlBtn.disabled = false;
+            dlBtn.textContent = origText;
+          }
+        }
+      });
+
+      // Settings Modal Events
+      dom.unlockPinBtn.addEventListener('click', unlockSettingsVault);
+      dom.devPinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          unlockSettingsVault();
+        }
+      });
+
+      dom.toggleKeyVisibilityBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        dom.groqApiKeyInput.type = dom.groqApiKeyInput.type === 'password' ? 'text' : 'password';
+      });
+
+      dom.clearApiKeyBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        state.apiKey = '';
+        SafeStorage.remove('altox_groq_key');
+        dom.groqApiKeyInput.value = '';
+        showToast('تم حذف مفتاح Groq API', 'info');
+      });
+
+      dom.relockNowBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        relockSettingsVault();
+        showToast('تمت إعادة قفل مفتاح API', 'info');
+      });
+
+      dom.saveSettingsBtn.addEventListener('click', () => {
+        state.models.chat = (dom.modelChatInput.value || '').trim() || DEFAULT_MODELS.chat;
+        state.models.code = (dom.modelCodeInput.value || '').trim() || DEFAULT_MODELS.code;
+        state.models.write = (dom.modelWriteInput.value || '').trim() || DEFAULT_MODELS.write;
+        state.models.vision = (dom.modelVisionInput.value || '').trim() || DEFAULT_MODELS.vision;
+        SafeStorage.setJSON('altox_models', state.models);
+
+        if (state.settingsUnlocked) {
+          state.apiKey = (dom.groqApiKeyInput.value || '').trim();
+          if (state.apiKey) {
+            SafeStorage.set('altox_groq_key', state.apiKey);
+          } else {
+            SafeStorage.remove('altox_groq_key');
+          }
+        }
+
+        updateModeUI();
+        SoundFX.success();
+        showToast('✓ تم حفظ إعدادات ALTOX AI بنجاح', 'success');
+        closeModal('settingsModal');
+      });
+
+      dom.resetModelsBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        dom.modelChatInput.value = DEFAULT_MODELS.chat;
+        dom.modelCodeInput.value = DEFAULT_MODELS.code;
+        dom.modelWriteInput.value = DEFAULT_MODELS.write;
+        dom.modelVisionInput.value = DEFAULT_MODELS.vision;
+        showToast('تمت استعادة أسماء النماذج الافتراضية — اضغط حفظ للتأكيد', 'info');
+      });
+
+      // Credits Modal Events
+      dom.claimDailyBtn.addEventListener('click', claimDailyBonus);
+      dom.energyBoostBtn.addEventListener('click', startEnergyBoost);
+      dom.shareLinkBtn.addEventListener('click', claimShareBonus);
+      dom.redeemPromoBtn.addEventListener('click', redeemPromoCode);
+      dom.promoCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); redeemPromoCode(); }
+      });
+      dom.redeemVipBtn.addEventListener('click', redeemVipMasterCode);
+      dom.vipCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); redeemVipMasterCode(); }
+      });
+
+      // Login & Heart Celebration Modal Events
+      dom.submitLoginBtn.addEventListener('click', submitUserLogin);
+      dom.loginNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); submitUserLogin(); }
+      });
+      dom.closeHeartModalBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        closeModal('heartGiftModal');
+        dom.promptInput.focus();
+      });
+
+      // Live Preview Modal Events
+      dom.livePreviewModal.querySelectorAll('.btn-vp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.tap();
+          dom.livePreviewModal.querySelectorAll('.btn-vp').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          dom.livePreviewIframe.style.width = btn.dataset.vp;
+        });
+      });
+
+      dom.refreshPreviewBtn.addEventListener('click', () => {
+        SoundFX.tap();
+        dom.livePreviewIframe.srcdoc = '';
+        setTimeout(() => { dom.livePreviewIframe.srcdoc = state.livePreviewCode; }, 30);
+      });
+
+      dom.copyPreviewCodeBtn.addEventListener('click', async () => {
+        const ok = await copyToClipboard(state.livePreviewCode);
+        if (ok) {
+          SoundFX.success();
+          showToast('✓ تم نسخ كود المعاينة', 'success');
+        }
+      });
+
+      // Universal Modal Close Buttons & Backdrop Clicks
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.tap();
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+
+      document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            SoundFX.tap();
+            closeModal(overlay.id);
+          }
+        });
+      });
+
+      // Escape Key closes any open modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.open').forEach((m) => closeModal(m.id));
+        }
+      });
+
+      // Responsive sidebar state on resize
+      window.addEventListener('resize', () => {
+        if (isMobileView()) {
+          dom.sidebarBackdrop.classList.remove('open');
+        } else {
+          dom.sidebar.classList.toggle('collapsed', !state.sidebarOpenDesktop);
+          dom.sidebarBackdrop.classList.remove('open');
+        }
+      });
+
+      // Preload TTS voices on browsers that load them asynchronously
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      /* =====================================================================
+         20. BOOTSTRAP APP
+      ===================================================================== */
+      function init() {
+        applySidebarState(isMobileView() ? false : state.sidebarOpenDesktop);
+        updateSoundUI();
+        updateCreditsUI(false);
+        updateUserProfileUI();
+        updateModeUI();
+
+        if (state.chats.length === 0) {
+          createNewChat(true);
+        } else {
+          if (!getActiveChat()) {
+            state.activeChatId = state.chats[0].id;
+          }
+          renderChatList();
+          renderMessages();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
